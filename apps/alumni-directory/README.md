@@ -10,9 +10,23 @@ A central directory of Palestinian Erasmus+ alumni for the National Erasmus+ Off
 | `/admin/dashboard` | Counts by country, university, year, program | **Omar**, placeholder |
 | `/admin/import` | Upload Excel/CSV → map columns → review duplicates → save | Done |
 
-## Setup (about 10 minutes, once per person)
+## Run it in one minute, no database
 
-1. **Supabase:** create a free project at supabase.com. Haitham shares one project with the team, so only one person does this.
+```bash
+cd apps/alumni-directory
+npm install
+npm run demo        # http://localhost:5173/#/admin/login, any email and password
+```
+
+Demo mode keeps 203 fake alumni in the browser and resets on reload. A banner on every screen says so. Use it to build and test screens before the database is ready, and as the fallback at the NEO meeting, because it needs no internet. `npm run build:demo` makes a static copy in `dist/` that opens from any folder or file host.
+
+## The database is swappable
+
+Screens and import logic never touch the database directly. They call [`src/backend/backend.ts`](src/backend/backend.ts). Supabase is one adapter and is ready to use. To use something else, write one more adapter following **[docs/data-contract.md](docs/data-contract.md)**, which lists the eight methods, the import rules, and how to check your adapter.
+
+## Setup with Supabase (about 10 minutes, once per person)
+
+1. **Supabase:** the shared project `alumni-directory` already exists with everything below applied. Skip to step 4 and ask the database owner for the URL and key. To make your own project instead, create a free one at supabase.com.
 2. **Database:** in the Supabase **SQL Editor**, run these files in order:
    1. `supabase/migrations/20261115000001_alumni_schema.sql`
    2. `supabase/migrations/20261115000002_alumni_security_and_functions.sql`
@@ -43,9 +57,11 @@ Change one possible duplicate to "Same person", save, and you get the result cou
 
 ## For the other features
 
-**Data model:** `alumni` 1 → many `mobilities`. Countries are ISO codes (`countryName()` in `src/features/import/countries.ts` gives the Arabic or English name). `possible_duplicate_of` marks records NEO should check. `visibility` stays `neo_only` unless the person consented.
+Get data only through `backend` from `src/backend`. Add the methods your screen needs to `DataBackend` (for example `submitAlumniForm`, `listAlumni`, `getAlumnus`) and implement them in **both** adapters. Do `demoBackend.ts` first, so you can build and demo without any database. The database owner then adds the real version.
 
-**Public form (Ameer):** anonymous users can't insert into tables directly. Call the function, which validates the input, stores consent, and flags a repeated email instead of overwriting:
+**Data model:** `alumni` 1 → many `mobilities`. Countries are ISO codes (`countryName()` in `src/features/import/countries.ts` gives the Arabic or English name). `possible_duplicate_of` marks records NEO should check. `visibility` stays `neo_only` unless the person consented. The demo data has the same shape: `src/backend/demo-seed.json`.
+
+**Public form on Supabase (Ameer):** logged-out visitors can't write to tables directly. The adapter calls the `submit_alumni_form` function, which validates the input, stores consent, and flags a repeated email instead of overwriting:
 
 ```ts
 await supabase.rpc('submit_alumni_form', {
@@ -60,14 +76,12 @@ await supabase.rpc('submit_alumni_form', {
 });
 ```
 
-`universities` is readable by everyone, so use it for the dropdown.
-
-**Directory and dashboard (Omar):** a signed-in admin can `select` from `alumni`, `mobilities` and `universities` directly, for example `supabase.from('alumni').select('*, mobilities(*), universities(name_en, name_ar)')`. Use `exceljs` (already installed) for the .xlsx export so Arabic stays readable.
+**Directory and dashboard on Supabase (Omar):** a signed-in admin can `select` from `alumni`, `mobilities` and `universities`, for example `select('*, mobilities(*), universities(name_en, name_ar)')`. Use `exceljs` (already installed) for the .xlsx export so Arabic stays readable.
 
 ## Tests
 
 ```bash
-npm test          # import logic, locales, and the full demo scenario
+npm test          # import logic, demo backend, locales, and the full demo scenario
 npm run test:db   # schema, security rules and functions on a local PostgreSQL 16
                   # (needs createdb/psql; set PGHOST/PGPORT/PGUSER if not the defaults)
 npm run demo-data # regenerate seed.sql + the demo sheet (deterministic)

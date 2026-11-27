@@ -28,3 +28,4 @@ New dependencies: `@supabase/supabase-js` (client), `exceljs` (read and write .x
 - Harder: business logic in SQL functions must be tested with SQL (`supabase/tests`), not JUnit.
 - Must do: if NEO adopts it, decide hosting (Supabase cloud vs. MoHE servers) at the December meeting. If on-premise, port the migrations to Flyway and the two functions to a Spring Boot service.
 - Free Supabase projects pause after a period of inactivity, so open the dashboard the day before any demo.
+- The app reaches the database only through `src/data/backend.ts` (eight methods, specified in `apps/alumni-directory/docs/data-contract.md`). The team member who owns the database can replace Supabase by adding one adapter, with no changes to screens or import logic. A second adapter, demo mode, runs on fake data in the browser so the demo never depends on the network.
