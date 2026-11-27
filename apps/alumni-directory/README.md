@@ -16,7 +16,8 @@ A central directory of Palestinian Erasmus+ alumni for the National Erasmus+ Off
 2. **Database:** in the Supabase **SQL Editor**, run these files in order:
    1. `supabase/migrations/20261115000001_alumni_schema.sql`
    2. `supabase/migrations/20261115000002_alumni_security_and_functions.sql`
-   3. `supabase/seed.sql` (203 fake alumni, 10 universities)
+   3. `supabase/migrations/20261127000003_pin_touch_updated_at_search_path.sql`
+   4. `supabase/seed.sql` (203 fake alumni, 10 universities)
 3. **Admin login:** go to Authentication → Users → Add user (email + password, tick *Auto confirm*). Then run this in the SQL Editor:
    ```sql
    insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
