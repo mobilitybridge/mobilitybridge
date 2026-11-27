@@ -1,5 +1,8 @@
 {
-  "app": { "title": "Erasmus+ Alumni Directory" },
+  "app": {
+    "title": "Erasmus+ Alumni Directory",
+    "org": "National Erasmus+ Office, Palestine"
+  },
   "common": {
     "loading": "Loading…",
     "back": "Back",
@@ -7,19 +10,33 @@
     "switchLanguage": "العربية",
     "listSeparator": ", "
   },
-  "nav": { "directory": "Directory", "dashboard": "Dashboard", "import": "Import" },
+  "nav": {
+    "directory": "Directory",
+    "dashboard": "Dashboard",
+    "import": "Import",
+    "label": "Main"
+  },
   "auth": {
-    "title": "NEO sign in",
+    "title": "Sign in",
     "email": "Email",
     "password": "Password",
     "signIn": "Sign in",
     "signOut": "Sign out",
-    "failed": "Wrong email or password.",
-    "notAdmin": "This account is not a NEO admin."
+    "failed": "That email and password don't match. Check them and try again.",
+    "notAdmin": "This account is not a NEO admin.",
+    "intro": "For National Erasmus+ Office staff.",
+    "tagline": "Every Palestinian Erasmus+ alumnus in one place: where they went, what they do now, and how to reach them.",
+    "signingIn": "Signing in…"
   },
-  "alumniForm": { "title": "Erasmus+ alumni: register or update your information" },
-  "directory": { "title": "Alumni directory" },
-  "dashboard": { "title": "Dashboard" },
+  "alumniForm": {
+    "title": "Erasmus+ alumni: register or update your information"
+  },
+  "directory": {
+    "title": "Alumni directory"
+  },
+  "dashboard": {
+    "title": "Dashboard"
+  },
   "fields": {
     "full_name_ar": "Name (Arabic)",
     "full_name_en": "Name (English)",
@@ -50,54 +67,92 @@
   },
   "import": {
     "title": "Import alumni from Excel",
-    "intro": "Upload a sheet in any layout. You match its columns to ours, check duplicates, then save.",
-    "pick": { "label": "Choose an Excel (.xlsx) or CSV file", "hint": "The first sheet is read. One row per person or per trip both work." },
+    "intro": "Upload a sheet in whatever layout you have. Match its columns to ours, decide on possible duplicates, then save. Nothing is saved until the last step.",
+    "steps": {
+      "label": "Import steps",
+      "upload": "Upload",
+      "map": "Match columns",
+      "review": "Review",
+      "done": "Done"
+    },
+    "pick": {
+      "label": "Drop an Excel or CSV file here",
+      "hint": "The first sheet is read. One row per person or one row per mobility both work.",
+      "choose": "Choose a file",
+      "reading": "Reading the file…",
+      "template": "Download a blank template",
+      "templateHint": "with the columns already set up, to send to universities.",
+      "templateFile": "alumni-template.xlsx",
+      "readMe": "Read me"
+    },
     "map": {
-      "intro": "{{rows}} rows found. Check which column holds each field. We guessed from the headers.",
+      "intro": "{{file}}: {{rows}} rows",
+      "found": "{{count}} of {{total}} fields found. We matched them from your headers, so check before continuing.",
       "ourField": "Our field",
       "theirColumn": "Column in your sheet",
-      "example": "Example value",
-      "notInSheet": "— not in this sheet —",
+      "example": "First value",
+      "notInSheet": "Not in this sheet",
       "column": "Column {{n}}",
-      "missing": "Still needed: {{fields}}",
-      "next": "Check for duplicates"
+      "required": "Required",
+      "missing": "Choose a column for: {{fields}}",
+      "next": "Check for duplicates",
+      "checking": "Checking…",
+      "otherFile": "Choose another file"
     },
     "review": {
-      "new": "New people",
-      "sameEmail": "Already in directory (same email)",
-      "possible": "Possible duplicates",
-      "errors": "Rows that can't be imported",
-      "comparedWith": "Compared with {{count}} people already in the directory.",
-      "warnings_one": "{{count}} value was left empty because it couldn't be read.",
-      "warnings_other": "{{count}} values were left empty because they couldn't be read.",
-      "errorsTitle": "Rows that won't be imported",
+      "triageTitle": "What happens to the {{count}} people in this sheet",
+      "new": "new",
+      "sameEmail": "already in the directory",
+      "possible": "need your decision",
+      "errors": "can't be imported",
+      "comparedWith": "Compared with the {{count}} people already in the directory.",
+      "warnings_one": "{{count}} value couldn't be read and was left empty.",
+      "warnings_other": "{{count}} values couldn't be read and were left empty.",
+      "groups": {
+        "decide": {
+          "title": "Needs your decision",
+          "hint": "Similar name at the same university, but no matching email. If it's the same person, choose \"Same person\"."
+        },
+        "same": {
+          "title": "Already in the directory",
+          "hint": "Same email. Empty fields are filled in and new mobilities added. Nothing already saved is changed."
+        },
+        "new": {
+          "title": "New people",
+          "hint": "Not in the directory yet. They're added as NEO-only until they confirm their details."
+        }
+      },
+      "errorsTitle": "Rows that can't be imported",
+      "errorsHint": "Fix them in the sheet and upload it again if you need them.",
       "row": "Row {{row}}",
-      "person": "Person",
+      "person": "In your sheet",
       "trips": "Mobilities",
-      "match": "Already in directory?",
-      "action": "What to do",
-      "matchKind": { "email": "Same email", "name": "Similar name, same university", "none": "No" },
+      "existing": "In the directory",
+      "action": "Action",
+      "unknownUniversity": "University not recognised",
       "actions": {
-        "insert": "Add as new",
-        "insertFlagged": "Add as new (flag to check)",
-        "merge": "Same person: add to existing",
+        "insert": "Add",
+        "insertFlagged": "Add as a new person",
+        "merge": "Same person: add to their record",
         "skip": "Skip"
       },
       "save_one": "Save {{count}} person",
-      "save_other": "Save {{count}} people"
+      "save_other": "Save {{count}} people",
+      "saving": "Saving…"
     },
     "done": {
-      "title": "Import finished",
-      "inserted": "{{count}} added as new",
-      "merged": "{{count}} added to existing records",
-      "skipped": "{{count}} skipped",
-      "mobilities": "{{count}} mobilities added",
-      "again": "Import another file"
+      "title": "Import saved",
+      "inserted": "added as new people",
+      "merged": "added to existing records",
+      "skipped": "skipped",
+      "mobilities": "mobilities added",
+      "again": "Import another file",
+      "toDirectory": "Open the directory"
     },
     "errors": {
-      "unreadable": "This file couldn't be read. Use .xlsx or .csv with a header row.",
-      "loadFailed": "Couldn't load data from the server. Check your connection and try again.",
-      "saveFailed": "Saving failed, and nothing was imported. Try again."
+      "unreadable": "This file can't be read. Use an .xlsx or .csv file with a header row.",
+      "loadFailed": "The directory can't be reached. Check your connection and try again.",
+      "saveFailed": "Saving failed, so nothing was imported. Try again."
     }
   }
 }

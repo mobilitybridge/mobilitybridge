@@ -94,3 +94,45 @@ export function missingRequired(mapping: ColumnMapping): TargetField[] {
   if (mapping.full_name_ar === null && mapping.full_name_en === null) missing.unshift('full_name_en');
   return missing;
 }
+
+/** Headers of the blank template NEO can download. Each one maps to its field exactly (tested). */
+export const TEMPLATE_HEADERS: Record<'ar' | 'en', Record<TargetField, string>> = {
+  ar: {
+    full_name_ar: 'الاسم',
+    full_name_en: 'الاسم بالانجليزي',
+    email: 'البريد الالكتروني',
+    phone: 'رقم الهاتف',
+    gender: 'الجنس',
+    home_university: 'الجامعة',
+    field_of_study: 'التخصص',
+    host_country: 'الدولة المضيفة',
+    host_institution: 'الجامعة المضيفة',
+    program: 'نوع التبادل',
+    level: 'المرحلة',
+    academic_year: 'العام الدراسي',
+    start_date: 'تاريخ البدء',
+    end_date: 'تاريخ الانتهاء',
+    current_job_title: 'الوظيفة الحالية',
+    current_organization: 'جهة العمل',
+    linkedin_url: 'لينكد ان',
+  },
+  en: {
+    full_name_ar: 'Name (Arabic)',
+    full_name_en: 'Name (English)',
+    email: 'Email',
+    phone: 'Phone',
+    gender: 'Gender',
+    home_university: 'Home university',
+    field_of_study: 'Field of study',
+    host_country: 'Host country',
+    host_institution: 'Host university',
+    program: 'Program',
+    level: 'Level',
+    academic_year: 'Academic year',
+    start_date: 'Start date',
+    end_date: 'End date',
+    current_job_title: 'Current job',
+    current_organization: 'Organization',
+    linkedin_url: 'LinkedIn',
+  },
+};

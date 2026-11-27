@@ -73,3 +73,12 @@ export function summarize(decisions: Decision[]) {
     possibleDuplicates: decisions.filter((d) => d.match?.kind === 'name').length,
   };
 }
+
+/** Review order: what needs a decision first, then known people, then new people. Sheet order within each group. */
+export function sortForReview(decisions: Decision[]): Decision[] {
+  const rank = (d: Decision) => (d.match?.kind === 'name' ? 0 : d.match?.kind === 'email' ? 1 : 2);
+  return decisions
+    .map((d, i) => ({ d, i }))
+    .sort((a, b) => rank(a.d) - rank(b.d) || a.i - b.i)
+    .map(({ d }) => d);
+}

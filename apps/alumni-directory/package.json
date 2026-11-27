@@ -12,6 +12,7 @@
     "demo-data": "python3 scripts/generate_demo_data.py"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "@supabase/supabase-js": "^2.119.0",
     "exceljs": "^4.4.0",
     "i18next": "^27.1.2",

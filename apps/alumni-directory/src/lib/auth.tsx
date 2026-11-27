@@ -27,12 +27,12 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
   }, [session]);
 
   if (session === null) return <Navigate to="/admin/login" replace />;
-  if (session === undefined || isAdmin === undefined) return <p className="p-8 text-gray-500">{t('common.loading')}</p>;
+  if (session === undefined || isAdmin === undefined) return <p className="p-8 text-muted">{t('common.loading')}</p>;
   if (!isAdmin) {
     return (
       <div className="p-8">
         <p>{t('auth.notAdmin')}</p>
-        <button className="mt-4 underline" onClick={() => void supabase.auth.signOut()}>
+        <button className="btn-quiet mt-4" onClick={() => void supabase.auth.signOut()}>
           {t('auth.signOut')}
         </button>
       </div>

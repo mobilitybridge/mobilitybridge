@@ -1,5 +1,61 @@
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
 @import 'tailwindcss';
 
-body {
-  font-family: system-ui, 'Segoe UI', Tahoma, 'Noto Sans Arabic', sans-serif;
+/*
+  Palette: olive is the action colour (a Palestinian olive, not a generic SaaS blue); each import
+  outcome has its own colour so the triage bar, row groups and badges read the same everywhere.
+*/
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --color-ink: #1c2431;
+  --color-muted: #5d6673;
+  --color-paper: #f6f7f4;
+  --color-line: #dce0da;
+  --color-olive: #4f6b3a;
+  --color-olive-dark: #3d5329;
+  --color-olive-tint: #eef2e8;
+  --color-same: #2c4c9c;
+  --color-same-tint: #ecf0fa;
+  --color-decide: #a26c0b;
+  --color-decide-bar: #d9a13a;
+  --color-decide-tint: #fbf3e1;
+  --color-error: #a8392f;
+  --color-error-tint: #f8ecea;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-olive);
+    outline-offset: 2px;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-olive text-white hover:bg-olive-dark;
+}
+@utility btn-quiet {
+  @apply btn border bg-white text-ink hover:bg-paper;
+}
+@utility field {
+  @apply w-full rounded-md border bg-white px-3 py-2 text-sm;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
