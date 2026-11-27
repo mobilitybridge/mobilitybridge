@@ -2,6 +2,7 @@
 
 Writes:
   supabase/seed.sql                 200 fake alumni with 1-2 mobilities each
+  src/backend/demo-seed.json           the same people, for the in-browser demo mode
   demo-data/neo_sample_messy.csv    a deliberately messy "NEO spreadsheet" for the import demo
 
 Every person here is invented. Emails use example.com (reserved for examples) and no phone
@@ -12,6 +13,7 @@ Run from apps/alumni-directory:  python3 scripts/generate_demo_data.py
 """
 
 import csv
+import json
 import random
 import uuid
 from pathlib import Path
@@ -215,6 +217,33 @@ def write_seed(people):
     (ROOT / "supabase" / "seed.sql").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def write_demo_json(people):
+    """The seed as JSON for demo mode. University ids follow the order above, as in a fresh database."""
+    uni_id = {u[0]: i + 1 for i, u in enumerate(UNIVERSITIES)}
+    data = {
+        "universities": [
+            {"id": i + 1, "name_en": u[0], "name_ar": u[1], "city": u[2], "aliases": u[3]} for i, u in enumerate(UNIVERSITIES)
+        ],
+        "alumni": [
+            {
+                "id": p["id"], "full_name_en": p["full_name_en"], "full_name_ar": p["full_name_ar"], "email": p["email"],
+                "phone": None, "gender": p["gender"], "home_university_id": uni_id[p["university"]],
+                "field_of_study": p["field_of_study"], "current_job_title": p["current_job_title"],
+                "current_organization": p["current_organization"], "current_country": p["current_country"],
+                "linkedin_url": None, "story": p["story"],
+                "consent_given_at": f"{p['created_at']}T00:00:00Z" if p["consent"] else None,
+                "visibility": p["visibility"], "source": p["source"], "import_batch_id": None,
+                "possible_duplicate_of": p["duplicate_of"], "verified": p["verified"],
+                "created_at": f"{p['created_at']}T00:00:00Z",
+            }
+            for p in people
+        ],
+        "mobilities": [dict(m, alumni_id=p["id"]) for p in people for m in p["mobilities"]],
+    }
+    out = ROOT / "src" / "backend" / "demo-seed.json"
+    out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
 def write_messy_sheet(people):
     """A sheet shaped like what an office might really keep: mixed languages, inconsistent
     spellings, one row per trip. Contains, on purpose:
@@ -291,5 +320,6 @@ def write_messy_sheet(people):
 if __name__ == "__main__":
     everyone = make_people()
     write_seed(everyone)
+    write_demo_json(everyone)
     write_messy_sheet(everyone)
-    print(f"seed.sql: {len(everyone)} alumni; demo-data/neo_sample_messy.csv written")
+    print(f"seed.sql + demo-seed.json: {len(everyone)} alumni; demo-data/neo_sample_messy.csv written")

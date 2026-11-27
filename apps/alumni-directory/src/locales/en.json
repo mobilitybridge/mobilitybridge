@@ -154,5 +154,9 @@
       "loadFailed": "The directory can't be reached. Check your connection and try again.",
       "saveFailed": "Saving failed, so nothing was imported. Try again."
     }
+  },
+  "demo": {
+    "banner": "Demo mode: fake data, kept only in this browser tab. Nothing is saved, and reloading starts over.",
+    "signInHint": "Demo mode: any email and password will sign you in."
   }
 }

@@ -54,8 +54,16 @@ export function findMatches(people: ImportPerson[], existing: ExistingAlumnus[])
   });
 }
 
-/** The payload public.import_alumni_batch() expects. */
-export function toImportPayload(decisions: Decision[]) {
+/** One person to save, after NEO's decision. This is the import's contract with any database (docs/data-contract.md). */
+export interface ImportRecord {
+  action: Action;
+  merge_into: string | null;
+  possible_duplicate_of: string | null;
+  alumni: ImportPerson['alumni'];
+  mobilities: ImportPerson['mobilities'];
+}
+
+export function toImportPayload(decisions: Decision[]): ImportRecord[] {
   return decisions.map(({ person, match, action }) => ({
     action,
     merge_into: action === 'merge' ? match?.existing.id ?? null : null,

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { fetchExistingAlumni, fetchUniversities, runImport, type ImportResult } from './api';
+import { backend, type ImportResult } from '../../backend';
 import { buildRecords } from './buildRecords';
 import { guessMapping, type ColumnMapping } from './columns';
-import { findMatches, sortForReview, type Decision } from './dedupe';
+import { findMatches, sortForReview, toImportPayload, type Decision } from './dedupe';
 import MappingStep from './MappingStep';
 import type { UniversityRef } from './normalize';
 import PickStep from './PickStep';
@@ -26,7 +26,7 @@ export default function ImportPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetchUniversities().then(setUniversities, () => setError(t('import.errors.loadFailed')));
+    backend.listUniversities().then(setUniversities, () => setError(t('import.errors.loadFailed')));
   }, [t]);
 
   const built = useMemo(
@@ -56,7 +56,7 @@ export default function ImportPage() {
     setBusy(true);
     setError(null);
     try {
-      const existing = await fetchExistingAlumni();
+      const existing = await backend.listAlumniForMatching();
       setExistingCount(existing.length);
       setDecisions(sortForReview(findMatches(built.people, existing)));
       setStep('review');
@@ -71,7 +71,7 @@ export default function ImportPage() {
     setBusy(true);
     setError(null);
     try {
-      setResult(await runImport(fileName, decisions));
+      setResult(await backend.importBatch(fileName, toImportPayload(decisions)));
       setStep('done');
     } catch {
       setError(t('import.errors.saveFailed'));

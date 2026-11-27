@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
 import LanguageSwitch from '../../LanguageSwitch';
-import { supabase } from '../../lib/supabase';
+import DemoBanner from '../../DemoBanner';
+import { backend } from '../../backend';
 import Wordmark from '../../Wordmark';
 
 export default function AdminLayout() {
@@ -12,6 +13,7 @@ export default function AdminLayout() {
     }`;
   return (
     <div className="min-h-screen">
+      <DemoBanner />
       <header className="border-b bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-2 px-6 pt-3">
           <Wordmark />
@@ -28,7 +30,7 @@ export default function AdminLayout() {
           </nav>
           <span className="ms-auto flex gap-2 pb-2">
             <LanguageSwitch />
-            <button className="btn-quiet px-3 py-1.5" onClick={() => void supabase.auth.signOut()}>
+            <button className="btn-quiet px-3 py-1.5" onClick={() => void backend.signOut()}>
               {t('auth.signOut')}
             </button>
           </span>

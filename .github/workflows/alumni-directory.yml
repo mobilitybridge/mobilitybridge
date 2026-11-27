@@ -27,6 +27,8 @@ jobs:
         env:
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_ANON_KEY: ci-placeholder
+      - name: Build the no-database demo
+        run: npm run build:demo
       - name: Unit tests
         run: npm test
 

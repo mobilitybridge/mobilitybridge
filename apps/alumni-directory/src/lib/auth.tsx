@@ -1,38 +1,36 @@
-import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router';
-import { supabase } from './supabase';
+import { backend, type SessionUser } from '../backend';
 
 /** undefined while loading, null when signed out. */
-export function useSession(): Session | null | undefined {
-  const [session, setSession] = useState<Session | null | undefined>(undefined);
+export function useUser(): SessionUser | null | undefined {
+  const [user, setUser] = useState<SessionUser | null | undefined>(undefined);
   useEffect(() => {
-    void supabase.auth.getSession().then(({ data }) => setSession(data.session));
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
-    return () => data.subscription.unsubscribe();
+    void backend.getUser().then(setUser);
+    return backend.onUserChange(setUser);
   }, []);
-  return session;
+  return user;
 }
 
 /** Shows its children only to signed-in NEO admins. The database enforces the same rule. */
 export function RequireAdmin({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const session = useSession();
+  const user = useUser();
   const [isAdmin, setIsAdmin] = useState<boolean | undefined>(undefined);
 
   useEffect(() => {
-    if (!session) return;
-    void supabase.rpc('is_admin').then(({ data }) => setIsAdmin(data === true));
-  }, [session]);
+    if (!user) return;
+    void backend.isAdmin().then(setIsAdmin);
+  }, [user]);
 
-  if (session === null) return <Navigate to="/admin/login" replace />;
-  if (session === undefined || isAdmin === undefined) return <p className="p-8 text-muted">{t('common.loading')}</p>;
+  if (user === null) return <Navigate to="/admin/login" replace />;
+  if (user === undefined || isAdmin === undefined) return <p className="p-8 text-muted">{t('common.loading')}</p>;
   if (!isAdmin) {
     return (
       <div className="p-8">
         <p>{t('auth.notAdmin')}</p>
-        <button className="btn-quiet mt-4" onClick={() => void supabase.auth.signOut()}>
+        <button className="btn-quiet mt-4" onClick={() => void backend.signOut()}>
           {t('auth.signOut')}
         </button>
       </div>
