@@ -6,8 +6,8 @@ A central directory of Palestinian Erasmus+ alumni for the National Erasmus+ Off
 | --- | --- | --- |
 | `/` | Alumni: register or update (public form) | **Ameer**, placeholder |
 | `/admin/login` | NEO sign in | Done |
-| `/admin` | Directory: search, filters, profile, export | **Omar**, placeholder |
-| `/admin/dashboard` | Counts by country, university, year, program | **Omar**, placeholder |
+| `/admin` | Directory: search, filters, profile, export | **Salem**, placeholder |
+| `/admin/dashboard` | Counts by country, university, year, program | **Salem**, placeholder |
 | `/admin/import` | Upload Excel/CSV → map columns → review duplicates → save | Done |
 
 ## Run it in one minute, no database
@@ -76,7 +76,7 @@ await supabase.rpc('submit_alumni_form', {
 });
 ```
 
-**Directory and dashboard on Supabase (Omar):** a signed-in admin can `select` from `alumni`, `mobilities` and `universities`, for example `select('*, mobilities(*), universities(name_en, name_ar)')`. Use `exceljs` (already installed) for the .xlsx export so Arabic stays readable.
+**Directory and dashboard on Supabase (Salem):** a signed-in admin can `select` from `alumni`, `mobilities` and `universities`, for example `select('*, mobilities(*), universities(name_en, name_ar)')`. Use `exceljs` (already installed) for the .xlsx export so Arabic stays readable.
 
 ## Tests
 
