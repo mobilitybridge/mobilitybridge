@@ -1,0 +1,75 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { ExistingAlumnus } from '../features/import/dedupe';
+import type { DataBackend, ImportResult } from './backend';
+
+let client: SupabaseClient | null = null;
+
+/** Created on first use, so demo mode never needs Supabase settings. */
+function db(): SupabaseClient {
+  if (client) return client;
+  const url = import.meta.env.VITE_SUPABASE_URL;
+  const key = import.meta.env.VITE_SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    throw new Error('Missing VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY. Copy .env.example to .env, or set VITE_DATA_MODE=demo.');
+  }
+  client = createClient(url, key);
+  return client;
+}
+
+export const supabaseBackend: DataBackend = {
+  mode: 'supabase',
+
+  async getUser() {
+    const { data } = await db().auth.getSession();
+    return data.session ? { email: data.session.user.email ?? '' } : null;
+  },
+
+  onUserChange(callback) {
+    const { data } = db().auth.onAuthStateChange((_event, session) =>
+      callback(session ? { email: session.user.email ?? '' } : null),
+    );
+    return () => data.subscription.unsubscribe();
+  },
+
+  async signIn(email, password) {
+    const { error } = await db().auth.signInWithPassword({ email, password });
+    return !error;
+  },
+
+  async signOut() {
+    await db().auth.signOut();
+  },
+
+  async isAdmin() {
+    const { data } = await db().rpc('is_admin');
+    return data === true;
+  },
+
+  async listUniversities() {
+    const { data, error } = await db().from('universities').select('id, name_en, name_ar, aliases').order('name_en');
+    if (error) throw error;
+    return data;
+  },
+
+  async listAlumniForMatching() {
+    // Supabase returns at most 1000 rows per request, so read in pages.
+    const pageSize = 1000;
+    const all: ExistingAlumnus[] = [];
+    for (let from = 0; ; from += pageSize) {
+      const { data, error } = await db()
+        .from('alumni')
+        .select('id, full_name_en, full_name_ar, email, home_university_id')
+        .order('created_at')
+        .range(from, from + pageSize - 1);
+      if (error) throw error;
+      all.push(...data);
+      if (data.length < pageSize) return all;
+    }
+  },
+
+  async importBatch(fileName, records) {
+    const { data, error } = await db().rpc('import_alumni_batch', { p_file_name: fileName, p_records: records });
+    if (error) throw error;
+    return data as ImportResult;
+  },
+};
