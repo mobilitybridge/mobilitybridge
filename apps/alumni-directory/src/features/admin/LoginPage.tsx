@@ -1,21 +1,22 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate } from 'react-router';
+import { Navigate, useLocation } from 'react-router';
 import LanguageSwitch from '../../LanguageSwitch';
 import DemoBanner from '../../DemoBanner';
 import { backend, isDemo } from '../../backend';
-import { useUser } from '../../lib/auth';
+import { afterLoginPath, useUser } from '../../lib/auth';
 import { OliveMark } from '../../Wordmark';
 
 export default function LoginPage() {
   const { t } = useTranslation();
   const user = useUser();
+  const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  if (user) return <Navigate to="/admin" replace />;
+  if (user) return <Navigate to={afterLoginPath(location.state)} replace />;
 
   async function submit(event: FormEvent) {
     event.preventDefault();

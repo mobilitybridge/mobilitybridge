@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate } from 'react-router';
+import { Navigate, useLocation } from 'react-router';
 import { backend, type SessionUser } from '../backend';
 
 /** undefined while loading, null when signed out. */
@@ -13,10 +13,18 @@ export function useUser(): SessionUser | null | undefined {
   return user;
 }
 
+/** Where to go after signing in: the admin page that sent you to the login, or the admin home. */
+export function afterLoginPath(state: unknown): string {
+  const from = (state as { from?: unknown } | null)?.from;
+  const isAdminPage = typeof from === 'string' && /^\/admin(\/[\w-]+)*$/.test(from) && from !== '/admin/login';
+  return isAdminPage ? from : '/admin';
+}
+
 /** Shows its children only to signed-in NEO admins. The database enforces the same rule. */
 export function RequireAdmin({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const user = useUser();
+  const location = useLocation();
   const [isAdmin, setIsAdmin] = useState<boolean | undefined>(undefined);
 
   useEffect(() => {
@@ -24,7 +32,7 @@ export function RequireAdmin({ children }: { children: ReactNode }) {
     void backend.isAdmin().then(setIsAdmin);
   }, [user]);
 
-  if (user === null) return <Navigate to="/admin/login" replace />;
+  if (user === null) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
   if (user === undefined || isAdmin === undefined) return <p className="p-8 text-muted">{t('common.loading')}</p>;
   if (!isAdmin) {
     return (
