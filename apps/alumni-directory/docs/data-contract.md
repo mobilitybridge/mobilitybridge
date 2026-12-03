@@ -9,7 +9,7 @@ For whoever owns the database. The app never talks to a database directly: it go
 
 **Using another database** (Firebase, Spring Boot, anything): write `src/backend/<name>Backend.ts` that implements `DataBackend`, and pick it in [`src/backend/index.ts`](../src/backend/index.ts). No screen or import code changes. Your adapter is correct when `npm test` passes with the demo sheet scenario pointed at it (see "Check your adapter" below).
 
-## The eight methods
+## The backend methods
 
 | Method | Who may call it | Must return |
 | --- | --- | --- |
@@ -20,9 +20,10 @@ For whoever owns the database. The app never talks to a database directly: it go
 | `isAdmin()` | signed in | `true` only for NEO admins |
 | `listUniversities()` | **anyone**, including logged-out visitors (the public form needs the list) | every university: `{ id, name_en, name_ar, aliases }` |
 | `listAlumniForMatching()` | **admins only** | every alumnus, only `{ id, full_name_en, full_name_ar, email, home_university_id }` |
+| `listAlumni()` | **admins only** | every alumnus with their full record, joined `mobilities` array, and `home_university` details |
 | `importBatch(fileName, records)` | **admins only** | `{ batch_id, inserted, merged, skipped, mobilities_added }` |
 
-"Admins only" has to be enforced by the database or server, not just the screen. A logged-out visitor or a signed-in non-admin must get nothing back from those two methods.
+"Admins only" has to be enforced by the database or server, not just the screen. A logged-out visitor or a signed-in non-admin must get nothing back from those methods.
 
 ## Records sent to `importBatch`
 

@@ -32,10 +32,120 @@
     "title": "Erasmus+ alumni: register or update your information"
   },
   "directory": {
-    "title": "Alumni directory"
+    "title": "Alumni directory",
+    "subtitle": "Search and manage Palestinian Erasmus+ alumni records",
+    "totalCount_one": "{{count}} alumnus",
+    "totalCount_other": "{{count}} alumni",
+    "matchingCount_one": "{{count}} matching alumnus",
+    "matchingCount_other": "{{count}} matching alumni",
+    "searchPlaceholder": "Search by name or email…",
+    "filters": {
+      "title": "Filters",
+      "allCountries": "All host countries",
+      "allHostUniversities": "All host universities",
+      "allHomeUniversities": "All home universities",
+      "allPrograms": "All programs",
+      "allLevels": "All levels",
+      "allYears": "All academic years",
+      "clear": "Clear filters",
+      "activeCount": "{{count}} active"
+    },
+    "export": {
+      "button": "Export to Excel",
+      "exporting": "Exporting…",
+      "title": "Download filtered results as an Excel (.xlsx) file"
+    },
+    "programs": {
+      "credit_mobility": "International Credit Mobility (KA171)",
+      "erasmus_mundus": "Erasmus Mundus Joint Master",
+      "staff_mobility": "Staff Mobility",
+      "other": "Other"
+    },
+    "levels": {
+      "bachelor": "Bachelor's",
+      "master": "Master's",
+      "phd": "PhD",
+      "staff": "Staff"
+    },
+    "genders": {
+      "female": "Female",
+      "male": "Male"
+    },
+    "visibility": {
+      "neo_only": "NEO office only",
+      "alumni": "Alumni network",
+      "public": "Public"
+    },
+    "table": {
+      "name": "Name",
+      "university": "Home University",
+      "field": "Field of Study",
+      "mobilities": "Mobilities",
+      "status": "Status",
+      "actions": "Actions",
+      "viewProfile": "View profile",
+      "trips_one": "{{count}} trip",
+      "trips_other": "{{count}} trips",
+      "noMobilities": "No mobility records",
+      "verified": "Verified",
+      "unverified": "Unverified",
+      "duplicate": "Possible duplicate",
+      "emptyTitle": "No alumni found",
+      "emptyDescription": "Try adjusting your search or clearing some filters.",
+      "pageOf": "Page {{page}} of {{total}}",
+      "showing": "Showing {{from}} to {{to}} of {{total}} alumni",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "profile": {
+      "title": "Alumni Profile",
+      "personalInfo": "Personal Information",
+      "contactInfo": "Contact Information",
+      "academicInfo": "Academic & Career Information",
+      "adminInfo": "Record Status & Consent",
+      "mobilityHistory": "Mobility History",
+      "noMobilities": "No mobilities recorded for this alumnus.",
+      "consentGiven": "Consent given on {{date}}",
+      "noConsent": "No consent given (NEO only)",
+      "visibilityLabel": "Directory visibility",
+      "sourceLabel": "Record source",
+      "close": "Close profile",
+      "sourceSelf": "Public registration",
+      "sourceImport": "Batch import",
+      "duplicateWarning": "Flagged as possible duplicate of another record",
+      "story": "Alumni Story",
+      "currentLocation": "Current Country"
+    }
   },
   "dashboard": {
-    "title": "Dashboard"
+    "title": "Dashboard",
+    "subtitle": "Overview of Erasmus+ Palestinian alumni and mobility records",
+    "metrics": {
+      "alumni": "Total Alumni",
+      "alumniHint": "Unique alumni records",
+      "mobilities": "Total Mobilities",
+      "mobilitiesHint": "Completed & ongoing trips",
+      "countries": "Host Countries",
+      "countriesHint": "Destination countries reached",
+      "universities": "Home Universities",
+      "universitiesHint": "Palestinian institutions"
+    },
+    "charts": {
+      "topCountries": "Top Host Countries",
+      "topCountriesHint": "Leading destination countries by unique alumni participants",
+      "homeUniversities": "Distribution by Home University",
+      "homeUniversitiesHint": "Unique alumni by sending Palestinian university",
+      "yearlyTrend": "Mobility Trends by Academic Year",
+      "yearlyTrendHint": "Total trips recorded across academic years",
+      "programs": "Distribution by Erasmus+ Program",
+      "programsHint": "Breakdown of mobility opportunities by program type",
+      "levels": "Distribution by Study Level",
+      "levelsHint": "Breakdown of mobilities by academic study level",
+      "uniqueAlumni": "{{count}} alumni",
+      "mobilitiesCount": "{{count}} mobilities",
+      "trips": "trips",
+      "share": "% of total"
+    }
   },
   "fields": {
     "full_name_ar": "Name (Arabic)",
