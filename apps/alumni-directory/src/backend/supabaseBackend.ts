@@ -1,6 +1,33 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { ExistingAlumnus } from '../features/import/dedupe';
-import type { DataBackend, ImportResult } from './backend';
+import type { UniversityRef } from '../features/import/normalize';
+import type { AlumnusDirectoryRecord, DataBackend, ImportResult, MobilityRecord } from './backend';
+
+interface SupabaseAlumnusRow {
+  id: string;
+  full_name_en: string | null;
+  full_name_ar: string | null;
+  email: string | null;
+  phone: string | null;
+  gender: string | null;
+  home_university_id: number | null;
+  field_of_study: string | null;
+  current_job_title: string | null;
+  current_organization: string | null;
+  current_country: string | null;
+  linkedin_url: string | null;
+  story: string | null;
+  consent_given_at: string | null;
+  visibility: 'neo_only' | 'alumni' | 'public';
+  source: 'self' | 'import';
+  import_batch_id: number | null;
+  possible_duplicate_of: string | null;
+  verified: boolean;
+  created_at: string;
+  updated_at: string;
+  mobilities: MobilityRecord[];
+  universities: UniversityRef | null;
+}
 
 let client: SupabaseClient | null = null;
 
@@ -59,10 +86,37 @@ export const supabaseBackend: DataBackend = {
       const { data, error } = await db()
         .from('alumni')
         .select('id, full_name_en, full_name_ar, email, home_university_id')
-        .order('created_at')
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
         .range(from, from + pageSize - 1);
       if (error) throw error;
       all.push(...data);
+      if (data.length < pageSize) return all;
+    }
+  },
+
+  async listAlumni(): Promise<AlumnusDirectoryRecord[]> {
+    const admin = await this.isAdmin();
+    if (!admin) return [];
+
+    const pageSize = 1000;
+    const all: AlumnusDirectoryRecord[] = [];
+    for (let from = 0; ; from += pageSize) {
+      const { data, error } = await db()
+        .from('alumni')
+        .select('*, mobilities(*), universities(id, name_en, name_ar, aliases)')
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(from, from + pageSize - 1);
+      if (error) throw error;
+      const rows = data as unknown as SupabaseAlumnusRow[];
+      for (const row of rows) {
+        const { universities, ...alumnus } = row;
+        all.push({
+          ...alumnus,
+          home_university: universities,
+        });
+      }
       if (data.length < pageSize) return all;
     }
   },
