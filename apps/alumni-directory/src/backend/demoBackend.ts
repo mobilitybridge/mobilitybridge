@@ -6,7 +6,7 @@
 
 import type { ImportRecord } from '../features/import/dedupe';
 import type { UniversityRef } from '../features/import/normalize';
-import type { DataBackend, ImportResult, SessionUser } from './backend';
+import type { AlumnusDirectoryRecord, DataBackend, ImportResult, SessionUser } from './backend';
 
 export interface DemoAlumnus {
   id: string;
@@ -212,6 +212,17 @@ export const demoBackend: DataBackend = {
     const data = await load();
     return data.alumni.map(({ id, full_name_en, full_name_ar, email, home_university_id }) => ({
       id, full_name_en, full_name_ar, email, home_university_id,
+    }));
+  },
+
+  async listAlumni(): Promise<AlumnusDirectoryRecord[]> {
+    if (!(await this.isAdmin())) return [];
+    const data = await load();
+    const uniMap = new Map(data.universities.map((u) => [u.id, u]));
+    return data.alumni.map((alumnus) => ({
+      ...alumnus,
+      mobilities: data.mobilities.filter((m) => m.alumni_id === alumnus.id),
+      home_university: alumnus.home_university_id ? uniMap.get(alumnus.home_university_id) ?? null : null,
     }));
   },
 

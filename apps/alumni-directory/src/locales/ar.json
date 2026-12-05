@@ -8,7 +8,8 @@
     "back": "رجوع",
     "comingSoon": "هذه الصفحة قيد البناء.",
     "switchLanguage": "English",
-    "listSeparator": "، "
+    "listSeparator": "، ",
+    "retry": "حاول مرة أخرى"
   },
   "nav": {
     "directory": "الدليل",
@@ -32,10 +33,164 @@
     "title": "خريجو إيراسموس+: سجّل بياناتك أو حدّثها"
   },
   "directory": {
-    "title": "دليل الخريجين"
+    "title": "دليل الخريجين",
+    "subtitle": "البحث في سجلات خريجي إيراسموس+ الفلسطينيين وإدارتها",
+    "totalCount_zero": "لا يوجد خريجون",
+    "totalCount_one": "خريج واحد",
+    "totalCount_two": "خريجان",
+    "totalCount_few": "{{count}} خريجين",
+    "totalCount_many": "{{count}} خريجًا",
+    "totalCount_other": "{{count}} خريج",
+    "matchingCount_zero": "لا يوجد خريجون مطابقون",
+    "matchingCount_one": "خريج واحد مطابق",
+    "matchingCount_two": "خريجان مطابقان",
+    "matchingCount_few": "{{count}} خريجين مطابقين",
+    "matchingCount_many": "{{count}} خريجًا مطابقًا",
+    "matchingCount_other": "{{count}} خريج مطابق",
+    "searchPlaceholder": "ابحث بالاسم أو البريد الإلكتروني…",
+    "filters": {
+      "title": "التصفيات",
+      "allCountries": "جميع الدول المضيفة",
+      "allHostUniversities": "جميع الجامعات المضيفة",
+      "allHomeUniversities": "جميع الجامعات الأم",
+      "allPrograms": "جميع البرامج",
+      "allLevels": "جميع المراحل الدراسية",
+      "allYears": "جميع الأعوام الدراسية",
+      "clear": "مسح التصفيات",
+      "activeCount": "{{count}} مفعّلة"
+    },
+    "export": {
+      "button": "تصدير إلى Excel",
+      "exporting": "جارٍ التصدير…",
+      "title": "تنزيل النتائج المصفاة كملف إكسل (xlsx.)",
+      "failed": "لم ينجح التصدير. حاول مرة أخرى.",
+      "sheetName": "دليل الخريجين",
+      "fileName": "دليل-خريجي-إيراسموس-{{date}}.xlsx",
+      "noMobility": "لا يوجد",
+      "columns": {
+        "full_name_ar": "الاسم (بالعربية)",
+        "full_name_en": "الاسم (بالإنجليزية)",
+        "email": "البريد الإلكتروني",
+        "phone": "الهاتف",
+        "gender": "الجنس",
+        "home_university": "الجامعة الأم",
+        "field_of_study": "التخصص",
+        "current_job_title": "الوظيفة الحالية",
+        "current_organization": "جهة العمل الحالية",
+        "current_country": "بلد الإقامة الحالي",
+        "linkedin_url": "لينكدإن",
+        "visibility": "الظهور في الدليل",
+        "verified": "التوثيق",
+        "mobility_index": "رقم التبادل",
+        "program": "البرنامج",
+        "level": "المرحلة الدراسية",
+        "host_country_code": "رمز الدولة المضيفة",
+        "host_country_name": "الدولة المضيفة",
+        "host_institution": "الجامعة المضيفة",
+        "academic_year": "العام الدراسي",
+        "start_date": "تاريخ البدء",
+        "end_date": "تاريخ الانتهاء"
+      }
+    },
+    "programs": {
+      "credit_mobility": "التبادل الأكاديمي الدولي (KA171)",
+      "erasmus_mundus": "ماجستير إيراسموس موندوس المشترك",
+      "staff_mobility": "تبادل الكادر",
+      "other": "أخرى"
+    },
+    "levels": {
+      "bachelor": "بكالوريوس",
+      "master": "ماجستير",
+      "phd": "دكتوراه",
+      "staff": "كادر",
+      "unspecified": "غير محدد"
+    },
+    "genders": {
+      "female": "أنثى",
+      "male": "ذكر"
+    },
+    "visibility": {
+      "neo_only": "خاص بالمكتب فقط",
+      "alumni": "شبكة الخريجين",
+      "public": "عام"
+    },
+    "table": {
+      "name": "الاسم",
+      "university": "الجامعة الأم",
+      "field": "التخصص",
+      "mobilities": "التبادلات",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "viewProfile": "عرض الملف",
+      "trips_zero": "لا توجد تبادلات",
+      "trips_one": "تبادل واحد",
+      "trips_two": "تبادلان",
+      "trips_few": "{{count}} تبادلات",
+      "trips_many": "{{count}} تبادلاً",
+      "trips_other": "{{count}} تبادل",
+      "noMobilities": "لا توجد سجلات تبادل",
+      "verified": "مؤكد",
+      "unverified": "غير مؤكد",
+      "duplicate": "تكرار محتمل",
+      "emptyTitle": "لم يتم العثور على خريجين",
+      "emptyDescription": "جرب تعديل كلمات البحث أو مسح بعض التصفيات.",
+      "pageOf": "صفحة {{page}} من {{total}}",
+      "showing": "عرض {{from}} إلى {{to}} من أصل {{total}} خريج",
+      "prev": "السابق",
+      "next": "التالي"
+    },
+    "profile": {
+      "title": "ملف الخريج",
+      "personalInfo": "المعلومات الشخصية",
+      "contactInfo": "معلومات الاتصال",
+      "academicInfo": "المعلومات الأكاديمية والمهنية",
+      "adminInfo": "حالة السجل والموافقة",
+      "mobilityHistory": "سجل التبادلات",
+      "noMobilities": "لا توجد تبادلات مسجلة لهذا الخريج.",
+      "consentGiven": "تمت الموافقة بتاريخ {{date}}",
+      "noConsent": "لم يمنح الموافقة (خاص بالمكتب فقط)",
+      "visibilityLabel": "الظهور في الدليل",
+      "sourceLabel": "مصدر السجل",
+      "close": "إغلاق الملف",
+      "sourceSelf": "تسجيل ذاتي عبر البوابة",
+      "sourceImport": "استيراد عبر ملف",
+      "duplicateWarning": "مشار إليه كتكرار محتمل لسجل آخر",
+      "story": "قصة الخريج",
+      "currentLocation": "بلد الإقامة الحالي",
+      "consentLabel": "الموافقة",
+      "createdAtLabel": "تاريخ الإضافة"
+    },
+    "clearSearch": "مسح البحث"
   },
   "dashboard": {
-    "title": "لوحة الإحصاءات"
+    "title": "لوحة الإحصاءات",
+    "subtitle": "نظرة شاملة على خريجي إيراسموس+ الفلسطينيين وسجلات التبادل",
+    "metrics": {
+      "alumni": "إجمالي الخريجين",
+      "alumniHint": "سجلات الخريجين الفريدة",
+      "mobilities": "إجمالي التبادلات",
+      "mobilitiesHint": "الرحلات المكتملة والجارية",
+      "countries": "الدول المضيفة",
+      "countriesHint": "دول الوجهات التي تم الوصول إليها",
+      "universities": "الجامعات الأم",
+      "universitiesHint": "مؤسسات التعليم العالي الفلسطينية"
+    },
+    "charts": {
+      "topCountries": "أبرز الدول المضيفة",
+      "topCountriesHint": "أكثر الدول استقبالاً حسب عدد الخريجين المشاركين",
+      "homeUniversities": "التوزيع حسب الجامعة الأم",
+      "homeUniversitiesHint": "الخريجون الفريدون حسب الجامعة الفلسطينية المرسلة",
+      "yearlyTrend": "مسار التبادل حسب العام الدراسي",
+      "yearlyTrendHint": "إجمالي الرحلات المسجلة عبر الأعوام الدراسية",
+      "programs": "التوزيع حسب برنامج إيراسموس+",
+      "programsHint": "توزيع فرص التبادل حسب نوع البرنامج",
+      "levels": "التوزيع حسب المرحلة الدراسية",
+      "levelsHint": "توزيع التبادلات حسب المستوى الأكاديمي",
+      "uniqueAlumni": "{{count}} خريج",
+      "mobilitiesCount": "{{count}} تبادل",
+      "trips": "رحلات",
+      "share": "من الإجمالي"
+    }
   },
   "fields": {
     "full_name_ar": "الاسم (بالعربية)",
