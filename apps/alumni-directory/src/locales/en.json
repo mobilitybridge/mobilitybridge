@@ -1,0 +1,305 @@
+{
+  "app": {
+    "title": "Erasmus+ Alumni Directory",
+    "org": "National Erasmus+ Office, Palestine"
+  },
+  "common": {
+    "loading": "Loading…",
+    "back": "Back",
+    "comingSoon": "This page is being built.",
+    "switchLanguage": "العربية",
+    "listSeparator": ", ",
+    "retry": "Try again"
+  },
+  "nav": {
+    "directory": "Directory",
+    "dashboard": "Dashboard",
+    "import": "Import",
+    "label": "Main"
+  },
+  "auth": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "failed": "That email and password don't match. Check them and try again.",
+    "notAdmin": "This account is not a NEO admin.",
+    "intro": "For National Erasmus+ Office staff.",
+    "tagline": "Every Palestinian Erasmus+ alumnus in one place: where they went, what they do now, and how to reach them.",
+    "signingIn": "Signing in…"
+  },
+  "alumniForm": {
+    "title": "Erasmus+ alumni: register or update your information"
+  },
+  "directory": {
+    "title": "Alumni directory",
+    "subtitle": "Search and manage Palestinian Erasmus+ alumni records",
+    "totalCount_one": "{{count}} alumnus",
+    "totalCount_other": "{{count}} alumni",
+    "matchingCount_one": "{{count}} matching alumnus",
+    "matchingCount_other": "{{count}} matching alumni",
+    "searchPlaceholder": "Search by name or email…",
+    "filters": {
+      "title": "Filters",
+      "allCountries": "All host countries",
+      "allHostUniversities": "All host universities",
+      "allHomeUniversities": "All home universities",
+      "allPrograms": "All programs",
+      "allLevels": "All levels",
+      "allYears": "All academic years",
+      "clear": "Clear filters",
+      "activeCount": "{{count}} active"
+    },
+    "export": {
+      "button": "Export to Excel",
+      "exporting": "Exporting…",
+      "title": "Download filtered results as an Excel (.xlsx) file",
+      "failed": "The export didn't work. Try again.",
+      "sheetName": "Alumni Directory",
+      "fileName": "erasmus-alumni-directory-{{date}}.xlsx",
+      "noMobility": "None",
+      "columns": {
+        "full_name_ar": "Name (Arabic)",
+        "full_name_en": "Name (English)",
+        "email": "Email",
+        "phone": "Phone",
+        "gender": "Gender",
+        "home_university": "Home University",
+        "field_of_study": "Field of Study",
+        "current_job_title": "Current Job",
+        "current_organization": "Current Organization",
+        "current_country": "Current Country",
+        "linkedin_url": "LinkedIn",
+        "visibility": "Visibility",
+        "verified": "Verified",
+        "mobility_index": "Mobility #",
+        "program": "Program",
+        "level": "Study Level",
+        "host_country_code": "Host Country Code",
+        "host_country_name": "Host Country",
+        "host_institution": "Host University",
+        "academic_year": "Academic Year",
+        "start_date": "Start Date",
+        "end_date": "End Date"
+      }
+    },
+    "programs": {
+      "credit_mobility": "International Credit Mobility (KA171)",
+      "erasmus_mundus": "Erasmus Mundus Joint Master",
+      "staff_mobility": "Staff Mobility",
+      "other": "Other"
+    },
+    "levels": {
+      "bachelor": "Bachelor's",
+      "master": "Master's",
+      "phd": "PhD",
+      "staff": "Staff",
+      "unspecified": "Not specified"
+    },
+    "genders": {
+      "female": "Female",
+      "male": "Male"
+    },
+    "visibility": {
+      "neo_only": "NEO office only",
+      "alumni": "Alumni network",
+      "public": "Public"
+    },
+    "table": {
+      "name": "Name",
+      "university": "Home University",
+      "field": "Field of Study",
+      "mobilities": "Mobilities",
+      "status": "Status",
+      "actions": "Actions",
+      "viewProfile": "View profile",
+      "trips_one": "{{count}} trip",
+      "trips_other": "{{count}} trips",
+      "noMobilities": "No mobility records",
+      "verified": "Verified",
+      "unverified": "Unverified",
+      "duplicate": "Possible duplicate",
+      "emptyTitle": "No alumni found",
+      "emptyDescription": "Try adjusting your search or clearing some filters.",
+      "pageOf": "Page {{page}} of {{total}}",
+      "showing": "Showing {{from}} to {{to}} of {{total}} alumni",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "profile": {
+      "title": "Alumni Profile",
+      "personalInfo": "Personal Information",
+      "contactInfo": "Contact Information",
+      "academicInfo": "Academic & Career Information",
+      "adminInfo": "Record Status & Consent",
+      "mobilityHistory": "Mobility History",
+      "noMobilities": "No mobilities recorded for this alumnus.",
+      "consentGiven": "Consent given on {{date}}",
+      "noConsent": "No consent given (NEO only)",
+      "visibilityLabel": "Directory visibility",
+      "sourceLabel": "Record source",
+      "close": "Close profile",
+      "sourceSelf": "Public registration",
+      "sourceImport": "Batch import",
+      "duplicateWarning": "Flagged as possible duplicate of another record",
+      "story": "Alumni Story",
+      "currentLocation": "Current Country",
+      "consentLabel": "Consent",
+      "createdAtLabel": "Added on"
+    },
+    "clearSearch": "Clear search"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Overview of Erasmus+ Palestinian alumni and mobility records",
+    "metrics": {
+      "alumni": "Total Alumni",
+      "alumniHint": "Unique alumni records",
+      "mobilities": "Total Mobilities",
+      "mobilitiesHint": "Completed & ongoing trips",
+      "countries": "Host Countries",
+      "countriesHint": "Destination countries reached",
+      "universities": "Home Universities",
+      "universitiesHint": "Palestinian institutions"
+    },
+    "charts": {
+      "topCountries": "Top Host Countries",
+      "topCountriesHint": "Leading destination countries by unique alumni participants",
+      "homeUniversities": "Distribution by Home University",
+      "homeUniversitiesHint": "Unique alumni by sending Palestinian university",
+      "yearlyTrend": "Mobility Trends by Academic Year",
+      "yearlyTrendHint": "Total trips recorded across academic years",
+      "programs": "Distribution by Erasmus+ Program",
+      "programsHint": "Breakdown of mobility opportunities by program type",
+      "levels": "Distribution by Study Level",
+      "levelsHint": "Breakdown of mobilities by academic study level",
+      "uniqueAlumni": "{{count}} alumni",
+      "mobilitiesCount": "{{count}} mobilities",
+      "trips": "trips",
+      "share": "% of total"
+    }
+  },
+  "fields": {
+    "full_name_ar": "Name (Arabic)",
+    "full_name_en": "Name (English)",
+    "email": "Email",
+    "phone": "Phone",
+    "gender": "Gender",
+    "home_university": "Home university",
+    "field_of_study": "Field of study",
+    "host_country": "Host country",
+    "host_institution": "Host university",
+    "program": "Program",
+    "level": "Level",
+    "academic_year": "Academic year",
+    "start_date": "Start date",
+    "end_date": "End date",
+    "current_job_title": "Current job",
+    "current_organization": "Current organization",
+    "linkedin_url": "LinkedIn"
+  },
+  "issues": {
+    "missing_name": "no name",
+    "unknown_country": "country not recognised",
+    "missing_host_institution": "no host university",
+    "unknown_university": "home university not recognised (left empty)",
+    "unreadable_year": "academic year not readable (left empty)",
+    "unknown_program": "program not recognised (saved as Other)",
+    "invalid_email": "email not valid (left empty)"
+  },
+  "import": {
+    "title": "Import alumni from Excel",
+    "intro": "Upload a sheet in whatever layout you have. Match its columns to ours, decide on possible duplicates, then save. Nothing is saved until the last step.",
+    "steps": {
+      "label": "Import steps",
+      "upload": "Upload",
+      "map": "Match columns",
+      "review": "Review",
+      "done": "Done"
+    },
+    "pick": {
+      "label": "Drop an Excel or CSV file here",
+      "hint": "The first sheet is read. One row per person or one row per mobility both work.",
+      "choose": "Choose a file",
+      "reading": "Reading the file…",
+      "template": "Download a blank template",
+      "templateHint": "with the columns already set up, to send to universities.",
+      "templateFile": "alumni-template.xlsx",
+      "readMe": "Read me"
+    },
+    "map": {
+      "intro": "{{file}}: {{rows}} rows",
+      "found": "{{count}} of {{total}} fields found. We matched them from your headers, so check before continuing.",
+      "ourField": "Our field",
+      "theirColumn": "Column in your sheet",
+      "example": "First value",
+      "notInSheet": "Not in this sheet",
+      "column": "Column {{n}}",
+      "required": "Required",
+      "missing": "Choose a column for: {{fields}}",
+      "next": "Check for duplicates",
+      "checking": "Checking…",
+      "otherFile": "Choose another file"
+    },
+    "review": {
+      "triageTitle": "What happens to the {{count}} people in this sheet",
+      "new": "new",
+      "sameEmail": "already in the directory",
+      "possible": "need your decision",
+      "errors": "can't be imported",
+      "comparedWith": "Compared with the {{count}} people already in the directory.",
+      "warnings_one": "{{count}} value couldn't be read and was left empty.",
+      "warnings_other": "{{count}} values couldn't be read and were left empty.",
+      "groups": {
+        "decide": {
+          "title": "Needs your decision",
+          "hint": "Similar name at the same university, but no matching email. If it's the same person, choose \"Same person\"."
+        },
+        "same": {
+          "title": "Already in the directory",
+          "hint": "Same email. Empty fields are filled in and new mobilities added. Nothing already saved is changed."
+        },
+        "new": {
+          "title": "New people",
+          "hint": "Not in the directory yet. They're added as NEO-only until they confirm their details."
+        }
+      },
+      "errorsTitle": "Rows that can't be imported",
+      "errorsHint": "Fix them in the sheet and upload it again if you need them.",
+      "row": "Row {{row}}",
+      "person": "In your sheet",
+      "trips": "Mobilities",
+      "existing": "In the directory",
+      "action": "Action",
+      "unknownUniversity": "University not recognised",
+      "actions": {
+        "insert": "Add",
+        "insertFlagged": "Add as a new person",
+        "merge": "Same person: add to their record",
+        "skip": "Skip"
+      },
+      "save_one": "Save {{count}} person",
+      "save_other": "Save {{count}} people",
+      "saving": "Saving…"
+    },
+    "done": {
+      "title": "Import saved",
+      "inserted": "added as new people",
+      "merged": "added to existing records",
+      "skipped": "skipped",
+      "mobilities": "mobilities added",
+      "again": "Import another file",
+      "toDirectory": "Open the directory"
+    },
+    "errors": {
+      "unreadable": "This file can't be read. Use an .xlsx or .csv file with a header row.",
+      "loadFailed": "The directory can't be reached. Check your connection and try again.",
+      "saveFailed": "Saving failed, so nothing was imported. Try again."
+    }
+  },
+  "demo": {
+    "banner": "Demo mode: fake data, kept only in this browser tab. Nothing is saved, and reloading starts over.",
+    "signInHint": "Demo mode: any email and password will sign you in."
+  }
+}
