@@ -8,7 +8,8 @@
     "back": "Back",
     "comingSoon": "This page is being built.",
     "switchLanguage": "العربية",
-    "listSeparator": ", "
+    "listSeparator": ", ",
+    "retry": "Try again"
   },
   "nav": {
     "directory": "Directory",
@@ -53,7 +54,35 @@
     "export": {
       "button": "Export to Excel",
       "exporting": "Exporting…",
-      "title": "Download filtered results as an Excel (.xlsx) file"
+      "title": "Download filtered results as an Excel (.xlsx) file",
+      "failed": "The export didn't work. Try again.",
+      "sheetName": "Alumni Directory",
+      "fileName": "erasmus-alumni-directory-{{date}}.xlsx",
+      "noMobility": "None",
+      "columns": {
+        "full_name_ar": "Name (Arabic)",
+        "full_name_en": "Name (English)",
+        "email": "Email",
+        "phone": "Phone",
+        "gender": "Gender",
+        "home_university": "Home University",
+        "field_of_study": "Field of Study",
+        "current_job_title": "Current Job",
+        "current_organization": "Current Organization",
+        "current_country": "Current Country",
+        "linkedin_url": "LinkedIn",
+        "visibility": "Visibility",
+        "verified": "Verified",
+        "mobility_index": "Mobility #",
+        "program": "Program",
+        "level": "Study Level",
+        "host_country_code": "Host Country Code",
+        "host_country_name": "Host Country",
+        "host_institution": "Host University",
+        "academic_year": "Academic Year",
+        "start_date": "Start Date",
+        "end_date": "End Date"
+      }
     },
     "programs": {
       "credit_mobility": "International Credit Mobility (KA171)",
@@ -65,7 +94,8 @@
       "bachelor": "Bachelor's",
       "master": "Master's",
       "phd": "PhD",
-      "staff": "Staff"
+      "staff": "Staff",
+      "unspecified": "Not specified"
     },
     "genders": {
       "female": "Female",
@@ -114,8 +144,11 @@
       "sourceImport": "Batch import",
       "duplicateWarning": "Flagged as possible duplicate of another record",
       "story": "Alumni Story",
-      "currentLocation": "Current Country"
-    }
+      "currentLocation": "Current Country",
+      "consentLabel": "Consent",
+      "createdAtLabel": "Added on"
+    },
+    "clearSearch": "Clear search"
   },
   "dashboard": {
     "title": "Dashboard",

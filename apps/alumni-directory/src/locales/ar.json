@@ -8,7 +8,8 @@
     "back": "رجوع",
     "comingSoon": "هذه الصفحة قيد البناء.",
     "switchLanguage": "English",
-    "listSeparator": "، "
+    "listSeparator": "، ",
+    "retry": "حاول مرة أخرى"
   },
   "nav": {
     "directory": "الدليل",
@@ -61,7 +62,35 @@
     "export": {
       "button": "تصدير إلى Excel",
       "exporting": "جارٍ التصدير…",
-      "title": "تنزيل النتائج المصفاة كملف إكسل (xlsx.)"
+      "title": "تنزيل النتائج المصفاة كملف إكسل (xlsx.)",
+      "failed": "لم ينجح التصدير. حاول مرة أخرى.",
+      "sheetName": "دليل الخريجين",
+      "fileName": "دليل-خريجي-إيراسموس-{{date}}.xlsx",
+      "noMobility": "لا يوجد",
+      "columns": {
+        "full_name_ar": "الاسم (بالعربية)",
+        "full_name_en": "الاسم (بالإنجليزية)",
+        "email": "البريد الإلكتروني",
+        "phone": "الهاتف",
+        "gender": "الجنس",
+        "home_university": "الجامعة الأم",
+        "field_of_study": "التخصص",
+        "current_job_title": "الوظيفة الحالية",
+        "current_organization": "جهة العمل الحالية",
+        "current_country": "بلد الإقامة الحالي",
+        "linkedin_url": "لينكدإن",
+        "visibility": "الظهور في الدليل",
+        "verified": "التوثيق",
+        "mobility_index": "رقم التبادل",
+        "program": "البرنامج",
+        "level": "المرحلة الدراسية",
+        "host_country_code": "رمز الدولة المضيفة",
+        "host_country_name": "الدولة المضيفة",
+        "host_institution": "الجامعة المضيفة",
+        "academic_year": "العام الدراسي",
+        "start_date": "تاريخ البدء",
+        "end_date": "تاريخ الانتهاء"
+      }
     },
     "programs": {
       "credit_mobility": "التبادل الأكاديمي الدولي (KA171)",
@@ -73,7 +102,8 @@
       "bachelor": "بكالوريوس",
       "master": "ماجستير",
       "phd": "دكتوراه",
-      "staff": "كادر"
+      "staff": "كادر",
+      "unspecified": "غير محدد"
     },
     "genders": {
       "female": "أنثى",
@@ -126,8 +156,11 @@
       "sourceImport": "استيراد عبر ملف",
       "duplicateWarning": "مشار إليه كتكرار محتمل لسجل آخر",
       "story": "قصة الخريج",
-      "currentLocation": "بلد الإقامة الحالي"
-    }
+      "currentLocation": "بلد الإقامة الحالي",
+      "consentLabel": "الموافقة",
+      "createdAtLabel": "تاريخ الإضافة"
+    },
+    "clearSearch": "مسح البحث"
   },
   "dashboard": {
     "title": "لوحة الإحصاءات",

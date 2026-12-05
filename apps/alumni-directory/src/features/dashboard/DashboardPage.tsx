@@ -18,7 +18,8 @@ export default function DashboardPage() {
       const alumni = await backend.listAlumni();
       setStats(calculateDashboardStats(alumni));
     } catch (err) {
-      setError(err instanceof Error ? err.message : t('import.errors.loadFailed'));
+      console.error('Loading the dashboard failed', err);
+      setError(t('import.errors.loadFailed'));
     } finally {
       setLoading(false);
     }
@@ -49,7 +50,7 @@ export default function DashboardPage() {
         <div className="rounded-xl border border-error/30 bg-error-tint p-6 text-center text-error shadow-xs" data-testid="dashboard-error">
           <p className="font-semibold">{error}</p>
           <button type="button" onClick={() => void loadStats()} className="btn-quiet mt-4 text-xs">
-            {t('common.back')}
+            {t('common.retry')}
           </button>
         </div>
       )}

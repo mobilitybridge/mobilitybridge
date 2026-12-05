@@ -1,38 +1,61 @@
+import i18next from 'i18next';
 import type { AlumnusDirectoryRecord, MobilityRecord } from '../../backend/backend';
+import ar from '../../locales/ar.json';
+import en from '../../locales/en.json';
 import { countryName } from '../import/countries';
 import type { DirectoryFilterState } from './types';
 
+type ExportLanguage = 'ar' | 'en';
+
+// The export runs outside React (and in tests, outside a browser), so it keeps its own
+// translator built from the same locale files as the screens: one source for every word.
+const exportI18n = i18next.createInstance();
+void exportI18n.init({
+  resources: { ar: { translation: ar }, en: { translation: en } },
+  fallbackLng: 'en',
+  initAsync: false,
+  interpolation: { escapeValue: false },
+});
+
+function translator(language: ExportLanguage) {
+  return exportI18n.getFixedT(language);
+}
+
 export interface ExportColumn {
-  id: string;
-  headerEn: string;
-  headerAr: string;
+  id: keyof FlattenedExportRow;
   width: number;
 }
 
 export const EXPORT_COLUMNS: ExportColumn[] = [
-  { id: 'full_name_ar', headerEn: 'Name (Arabic)', headerAr: 'الاسم (بالعربية)', width: 22 },
-  { id: 'full_name_en', headerEn: 'Name (English)', headerAr: 'الاسم (بالإنجليزية)', width: 22 },
-  { id: 'email', headerEn: 'Email', headerAr: 'البريد الإلكتروني', width: 26 },
-  { id: 'phone', headerEn: 'Phone', headerAr: 'الهاتف', width: 16 },
-  { id: 'gender', headerEn: 'Gender', headerAr: 'الجنس', width: 12 },
-  { id: 'home_university', headerEn: 'Home University', headerAr: 'الجامعة الأم', width: 30 },
-  { id: 'field_of_study', headerEn: 'Field of Study', headerAr: 'التخصص', width: 22 },
-  { id: 'current_job_title', headerEn: 'Current Job', headerAr: 'الوظيفة الحالية', width: 20 },
-  { id: 'current_organization', headerEn: 'Current Organization', headerAr: 'جهة العمل الحالية', width: 22 },
-  { id: 'current_country', headerEn: 'Current Country', headerAr: 'بلد الإقامة الحالي', width: 16 },
-  { id: 'linkedin_url', headerEn: 'LinkedIn', headerAr: 'لينكدإن', width: 26 },
-  { id: 'visibility', headerEn: 'Visibility', headerAr: 'الظهور في الدليل', width: 16 },
-  { id: 'verified', headerEn: 'Verified', headerAr: 'التوثيق', width: 12 },
-  { id: 'mobility_index', headerEn: 'Mobility #', headerAr: 'رقم التبادل', width: 14 },
-  { id: 'program', headerEn: 'Program', headerAr: 'البرنامج', width: 22 },
-  { id: 'level', headerEn: 'Study Level', headerAr: 'المرحلة الدراسية', width: 14 },
-  { id: 'host_country_code', headerEn: 'Host Country Code', headerAr: 'رمز الدولة المضيفة', width: 16 },
-  { id: 'host_country_name', headerEn: 'Host Country', headerAr: 'الدولة المضيفة', width: 20 },
-  { id: 'host_institution', headerEn: 'Host University', headerAr: 'الجامعة المضيفة', width: 30 },
-  { id: 'academic_year', headerEn: 'Academic Year', headerAr: 'العام الدراسي', width: 16 },
-  { id: 'start_date', headerEn: 'Start Date', headerAr: 'تاريخ البدء', width: 14 },
-  { id: 'end_date', headerEn: 'End Date', headerAr: 'تاريخ الانتهاء', width: 14 },
+  { id: 'full_name_ar', width: 22 },
+  { id: 'full_name_en', width: 22 },
+  { id: 'email', width: 26 },
+  { id: 'phone', width: 16 },
+  { id: 'gender', width: 12 },
+  { id: 'home_university', width: 30 },
+  { id: 'field_of_study', width: 22 },
+  { id: 'current_job_title', width: 20 },
+  { id: 'current_organization', width: 22 },
+  { id: 'current_country', width: 16 },
+  { id: 'linkedin_url', width: 26 },
+  { id: 'visibility', width: 16 },
+  { id: 'verified', width: 12 },
+  { id: 'mobility_index', width: 14 },
+  { id: 'program', width: 22 },
+  { id: 'level', width: 14 },
+  { id: 'host_country_code', width: 16 },
+  { id: 'host_country_name', width: 20 },
+  { id: 'host_institution', width: 30 },
+  { id: 'academic_year', width: 16 },
+  { id: 'start_date', width: 14 },
+  { id: 'end_date', width: 14 },
 ];
+
+/** Column headers in the export's language, in column order. */
+export function exportHeaders(language: ExportLanguage): string[] {
+  const t = translator(language);
+  return EXPORT_COLUMNS.map((col) => t(`directory.export.columns.${col.id}`));
+}
 
 export interface FlattenedExportRow {
   full_name_ar: string;
@@ -84,8 +107,9 @@ export function isMobilityMatchingFilter(
 export function prepareExportRows(
   alumni: AlumnusDirectoryRecord[],
   filters: DirectoryFilterState,
-  language: 'ar' | 'en',
+  language: ExportLanguage,
 ): FlattenedExportRow[] {
+  const t = translator(language);
   const hasMobilityFilter = Boolean(
     filters.hostCountry ||
       filters.hostInstitution ||
@@ -103,36 +127,11 @@ export function prepareExportRows(
         : alumnus.home_university.name_en
       : '';
 
-    const verifiedText = alumnus.verified
-      ? language === 'ar'
-        ? 'مؤكد'
-        : 'Verified'
-      : language === 'ar'
-      ? 'غير مؤكد'
-      : 'Unverified';
-
+    const verifiedText = t(alumnus.verified ? 'directory.table.verified' : 'directory.table.unverified');
     const genderText = alumnus.gender
-      ? language === 'ar'
-        ? alumnus.gender === 'female'
-          ? 'أنثى'
-          : 'ذكر'
-        : alumnus.gender === 'female'
-        ? 'Female'
-        : 'Male'
+      ? t(`directory.genders.${alumnus.gender}`, { defaultValue: alumnus.gender })
       : '';
-
-    const visibilityText =
-      alumnus.visibility === 'neo_only'
-        ? language === 'ar'
-          ? 'خاص بالمكتب فقط'
-          : 'NEO office only'
-        : alumnus.visibility === 'alumni'
-        ? language === 'ar'
-          ? 'شبكة الخريجين'
-          : 'Alumni network'
-        : language === 'ar'
-        ? 'عام'
-        : 'Public';
+    const visibilityText = t(`directory.visibility.${alumnus.visibility}`, { defaultValue: alumnus.visibility });
 
     const currentCountryText = alumnus.current_country
       ? countryName(alumnus.current_country, language)
@@ -164,7 +163,7 @@ export function prepareExportRows(
       if (!hasMobilityFilter) {
         rows.push({
           ...baseData,
-          mobility_index: language === 'ar' ? 'لا يوجد' : 'None',
+          mobility_index: t('directory.export.noMobility'),
           program: '',
           level: '',
           host_country_code: '',
@@ -184,8 +183,8 @@ export function prepareExportRows(
         rows.push({
           ...baseData,
           mobility_index: indexText,
-          program: m.program,
-          level: m.level || '',
+          program: t(`directory.programs.${m.program}`, { defaultValue: m.program }),
+          level: m.level ? t(`directory.levels.${m.level}`, { defaultValue: m.level }) : '',
           host_country_code: m.host_country,
           host_country_name: hostCountryLocalized,
           host_institution: m.host_institution,
@@ -203,15 +202,15 @@ export function prepareExportRows(
 export async function buildDirectoryExcel(
   alumni: AlumnusDirectoryRecord[],
   filters: DirectoryFilterState,
-  language: 'ar' | 'en',
+  language: ExportLanguage,
 ): Promise<Blob> {
+  const t = translator(language);
   const { default: ExcelJS } = await import('exceljs');
   const workbook = new ExcelJS.Workbook();
   workbook.creator = 'MobilityBridge NEO';
   workbook.created = new Date();
 
-  const sheetName = language === 'ar' ? 'دليل الخريجين' : 'Alumni Directory';
-  const worksheet = workbook.addWorksheet(sheetName, {
+  const worksheet = workbook.addWorksheet(t('directory.export.sheetName'), {
     views: [
       {
         rightToLeft: language === 'ar',
@@ -222,10 +221,7 @@ export async function buildDirectoryExcel(
   });
 
   // Headers
-  const headerTexts = EXPORT_COLUMNS.map((col) =>
-    language === 'ar' ? col.headerAr : col.headerEn,
-  );
-  worksheet.addRow(headerTexts);
+  worksheet.addRow(exportHeaders(language));
 
   // Style header row: Olive background (#4F6B3A), white bold text
   const headerRow = worksheet.getRow(1);
@@ -249,7 +245,7 @@ export async function buildDirectoryExcel(
   // Populate data rows
   const dataRows = prepareExportRows(alumni, filters, language);
   for (const row of dataRows) {
-    const values = EXPORT_COLUMNS.map((col) => row[col.id as keyof FlattenedExportRow]);
+    const values = EXPORT_COLUMNS.map((col) => row[col.id]);
     const addedRow = worksheet.addRow(values);
     addedRow.alignment = {
       vertical: 'middle',
@@ -273,17 +269,15 @@ export async function buildDirectoryExcel(
   });
 }
 
-export function generateExportFilename(language: 'ar' | 'en'): string {
-  const dateStr = new Date().toISOString().slice(0, 10);
-  return language === 'ar'
-    ? `دليل-خريجي-إيراسموس-${dateStr}.xlsx`
-    : `erasmus-alumni-directory-${dateStr}.xlsx`;
+export function generateExportFilename(language: ExportLanguage): string {
+  const date = new Date().toISOString().slice(0, 10);
+  return translator(language)('directory.export.fileName', { date });
 }
 
 export async function exportAlumniToExcel(
   alumni: AlumnusDirectoryRecord[],
   filters: DirectoryFilterState,
-  language: 'ar' | 'en',
+  language: ExportLanguage,
 ): Promise<void> {
   const blob = await buildDirectoryExcel(alumni, filters, language);
   const filename = generateExportFilename(language);

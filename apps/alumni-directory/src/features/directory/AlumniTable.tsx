@@ -84,7 +84,7 @@ export default function AlumniTable({
 
   return (
     <div className="space-y-4" data-testid="alumni-table-container">
-      <div className="overflow-x-auto rounded-xl border bg-white shadow-xs">
+      <div className="relative overflow-x-auto rounded-xl border bg-white shadow-xs">
         <table className="w-full text-sm">
           <thead className="bg-paper text-muted border-b">
             <tr>
@@ -225,7 +225,7 @@ export default function AlumniTable({
                   {/* Action / Arrow Column */}
                   <td className="px-4 py-3 text-end">
                     <span className="text-xs font-medium text-olive group-hover:underline">
-                      {t('directory.table.viewProfile')} →
+                      {t('directory.table.viewProfile')} <DirectionArrow />
                     </span>
                   </td>
                 </tr>
@@ -250,7 +250,7 @@ export default function AlumniTable({
               className="btn-quiet px-2.5 py-1 text-xs"
               aria-label={t('directory.table.prev')}
             >
-              ← {t('directory.table.prev')}
+              <DirectionArrow back /> {t('directory.table.prev')}
             </button>
 
             <span className="px-2 text-xs font-medium text-ink">
@@ -264,11 +264,20 @@ export default function AlumniTable({
               className="btn-quiet px-2.5 py-1 text-xs"
               aria-label={t('directory.table.next')}
             >
-              {t('directory.table.next')} →
+              {t('directory.table.next')} <DirectionArrow />
             </button>
           </div>
         )}
       </div>
     </div>
+  );
+}
+
+/** An arrow that points forward in the reading direction, so it flips in Arabic. */
+function DirectionArrow({ back = false }: { back?: boolean }) {
+  return (
+    <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
+      {back ? '←' : '→'}
+    </span>
   );
 }

@@ -62,7 +62,7 @@ export default function DirectoryFilters({
               type="button"
               onClick={() => updateField('search', '')}
               className="absolute inset-y-0 end-0 flex items-center pe-3 text-muted hover:text-ink"
-              aria-label={t('common.back')}
+              aria-label={t('directory.clearSearch')}
             >
               ×
             </button>

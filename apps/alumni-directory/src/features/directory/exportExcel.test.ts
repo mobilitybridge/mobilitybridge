@@ -4,6 +4,7 @@ import { readXlsx } from '../import/readSheet';
 import {
   buildDirectoryExcel,
   EXPORT_COLUMNS,
+  exportHeaders,
   generateExportFilename,
   prepareExportRows,
 } from './exportExcel';
@@ -136,6 +137,38 @@ describe('prepareExportRows', () => {
     expect(rows[0].gender).toBe('أنثى');
     expect(rows[0].verified).toBe('مؤكد');
   });
+
+  it('writes programs and levels as readable names, not database codes', () => {
+    const ar = prepareExportRows(mockAlumniForExport, INITIAL_FILTERS, 'ar');
+    const en = prepareExportRows(mockAlumniForExport, INITIAL_FILTERS, 'en');
+    const codes = ['credit_mobility', 'erasmus_mundus', 'staff_mobility', 'other', 'bachelor', 'master', 'phd', 'staff'];
+    for (const row of [...ar, ...en]) {
+      expect(codes).not.toContain(row.program);
+      expect(codes).not.toContain(row.level);
+    }
+    expect(en[0].program).not.toBe('');
+    expect(ar[0].program).not.toBe(en[0].program);
+  });
+
+  it('keeps an unknown program code instead of a blank cell', () => {
+    const odd = [{ ...mockAlumniForExport[0], mobilities: [{ ...mockAlumniForExport[0].mobilities[0], program: 'future_program' }] }];
+    expect(prepareExportRows(odd, INITIAL_FILTERS, 'en')[0].program).toBe('future_program');
+  });
+});
+
+describe('exportHeaders', () => {
+  it('gives every column a header in both languages', () => {
+    for (const language of ['ar', 'en'] as const) {
+      const headers = exportHeaders(language);
+      expect(headers).toHaveLength(EXPORT_COLUMNS.length);
+      for (const [i, header] of headers.entries()) {
+        expect(header, EXPORT_COLUMNS[i].id).not.toMatch(/^directory\.export\./);
+        expect(header.trim()).not.toBe('');
+      }
+    }
+    expect(exportHeaders('ar')[0]).toBe('الاسم (بالعربية)');
+    expect(exportHeaders('en')[0]).toBe('Name (Arabic)');
+  });
 });
 
 describe('buildDirectoryExcel and generateExportFilename', () => {
@@ -154,7 +187,7 @@ describe('buildDirectoryExcel and generateExportFilename', () => {
     expect(blob.type).toContain('spreadsheetml.sheet');
 
     const sheet = await readXlsx(await blob.arrayBuffer());
-    expect(sheet.headers).toEqual(EXPORT_COLUMNS.map((c) => c.headerAr));
+    expect(sheet.headers).toEqual(exportHeaders('ar'));
     expect(sheet.rows).toHaveLength(3);
 
     // Verify Arabic content in row cells

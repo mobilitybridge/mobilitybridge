@@ -178,7 +178,9 @@ export default function AlumnusProfileModal({ alumnus, onClose }: AlumnusProfile
                             <span className="font-medium text-ink">
                               {t('fields.start_date')} - {t('fields.end_date')}:
                             </span>{' '}
-                            {mobility.start_date || '—'} → {mobility.end_date || '—'}
+                            <bdi>{mobility.start_date || '—'}</bdi>{' '}
+                            <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>{' '}
+                            <bdi>{mobility.end_date || '—'}</bdi>
                           </div>
                         )}
                       </div>
@@ -194,7 +196,7 @@ export default function AlumnusProfileModal({ alumnus, onClose }: AlumnusProfile
             <h3 id="contact-info-title" className="text-sm font-semibold uppercase tracking-wider text-muted">
               {t('directory.profile.contactInfo')}
             </h3>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl border bg-white p-4 text-sm">
+            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl border bg-white p-4 text-sm">
               <div>
                 <dt className="text-xs text-muted">{t('fields.email')}</dt>
                 <dd className="font-medium text-ink mt-0.5 font-mono text-xs">
@@ -245,7 +247,7 @@ export default function AlumnusProfileModal({ alumnus, onClose }: AlumnusProfile
                   )}
                 </dd>
               </div>
-            </div>
+            </dl>
           </section>
 
           {/* Section 3: Academic & Professional Information */}
@@ -253,7 +255,7 @@ export default function AlumnusProfileModal({ alumnus, onClose }: AlumnusProfile
             <h3 id="academic-career-title" className="text-sm font-semibold uppercase tracking-wider text-muted">
               {t('directory.profile.academicInfo')}
             </h3>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl border bg-white p-4 text-sm">
+            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl border bg-white p-4 text-sm">
               <div>
                 <dt className="text-xs text-muted">{t('fields.home_university')}</dt>
                 <dd className="font-medium text-ink mt-0.5">{uniName}</dd>
@@ -280,7 +282,7 @@ export default function AlumnusProfileModal({ alumnus, onClose }: AlumnusProfile
                   {alumnus.gender ? t(`directory.genders.${alumnus.gender}`, { defaultValue: alumnus.gender }) : '—'}
                 </dd>
               </div>
-            </div>
+            </dl>
           </section>
 
           {/* Section 4: Story (if any) */}
@@ -300,7 +302,7 @@ export default function AlumnusProfileModal({ alumnus, onClose }: AlumnusProfile
             <h3 id="admin-info-title" className="text-sm font-semibold uppercase tracking-wider text-muted">
               {t('directory.profile.adminInfo')}
             </h3>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl border bg-paper p-4 text-xs text-muted">
+            <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 rounded-xl border bg-paper p-4 text-xs text-muted">
               <div>
                 <dt className="font-medium text-ink">{t('directory.profile.visibilityLabel')}</dt>
                 <dd className="mt-0.5">{t(`directory.visibility.${alumnus.visibility}`, { defaultValue: alumnus.visibility })}</dd>
@@ -316,7 +318,7 @@ export default function AlumnusProfileModal({ alumnus, onClose }: AlumnusProfile
               </div>
 
               <div>
-                <dt className="font-medium text-ink">Consent</dt>
+                <dt className="font-medium text-ink">{t('directory.profile.consentLabel')}</dt>
                 <dd className="mt-0.5">
                   {alumnus.consent_given_at
                     ? t('directory.profile.consentGiven', { date: alumnus.consent_given_at.slice(0, 10) })
@@ -325,10 +327,10 @@ export default function AlumnusProfileModal({ alumnus, onClose }: AlumnusProfile
               </div>
 
               <div>
-                <dt className="font-medium text-ink">Created At</dt>
+                <dt className="font-medium text-ink">{t('directory.profile.createdAtLabel')}</dt>
                 <dd className="mt-0.5 font-mono">{alumnus.created_at.slice(0, 10)}</dd>
               </div>
-            </div>
+            </dl>
           </section>
         </div>
       </div>

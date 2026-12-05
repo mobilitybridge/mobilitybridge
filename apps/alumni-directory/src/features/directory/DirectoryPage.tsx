@@ -26,6 +26,7 @@ export default function DirectoryPage() {
   const [page, setPage] = useState(1);
   const [selectedAlumnus, setSelectedAlumnus] = useState<AlumnusDirectoryRecord | null>(null);
   const [exporting, setExporting] = useState(false);
+  const [exportFailed, setExportFailed] = useState(false);
 
   const loadData = async () => {
     setLoading(true);
@@ -38,7 +39,8 @@ export default function DirectoryPage() {
       setAlumni(alumniData);
       setUniversities(universitiesData);
     } catch (err) {
-      setError(err instanceof Error ? err.message : t('import.errors.loadFailed'));
+      console.error('Loading the directory failed', err);
+      setError(t('import.errors.loadFailed'));
     } finally {
       setLoading(false);
     }
@@ -93,10 +95,12 @@ export default function DirectoryPage() {
   const handleExport = async () => {
     if (filteredAlumni.length === 0 || exporting) return;
     setExporting(true);
+    setExportFailed(false);
     try {
       await exportAlumniToExcel(filteredAlumni, filters, language);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Export failed');
+      console.error('Excel export failed', err);
+      setExportFailed(true);
     } finally {
       setExporting(false);
     }
@@ -152,6 +156,12 @@ export default function DirectoryPage() {
         </div>
       </div>
 
+      {exportFailed && (
+        <p role="alert" className="rounded-lg border border-error/30 bg-error-tint px-4 py-2 text-sm text-error" data-testid="export-error">
+          {t('directory.export.failed')}
+        </p>
+      )}
+
       {/* Loading State */}
       {loading && (
         <div className="rounded-xl border bg-white p-12 text-center shadow-xs" data-testid="directory-loading">
@@ -165,7 +175,7 @@ export default function DirectoryPage() {
         <div className="rounded-xl border border-error/30 bg-error-tint p-6 text-center text-error shadow-xs" data-testid="directory-error">
           <p className="font-semibold">{error}</p>
           <button type="button" onClick={() => void loadData()} className="btn-quiet mt-4 text-xs">
-            {t('common.back')}
+            {t('common.retry')}
           </button>
         </div>
       )}
