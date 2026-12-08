@@ -80,7 +80,14 @@
     "universitiesError": "We couldn’t load the university list. Please refresh and try again.",
     "successTitle": "Thank you for sharing your story",
     "successBody": "Your information has been sent securely to the National Erasmus+ Office. If your email is already in the directory, the team will review your new submission.",
-    "submitAnother": "Submit another profile"
+    "submitAnother": "Submit another profile",
+    "errors": {
+      "consent_required": "Please tick the consent box to send your details.",
+      "invalid_email": "Check your email address. It should look like name@example.com.",
+      "name_required": "Write your name in Arabic or English.",
+      "mobility_required": "Add at least one Erasmus+ experience.",
+      "invalid_value": "Some details aren't in the right format. Check the academic year (like 2024/2025), the dates, and that each experience has a host university."
+    }
   },
   "directory": {
     "title": "Alumni directory",
@@ -357,7 +364,6 @@
     "eyebrow": "Alumni profile",
     "notFound": "This alumni profile could not be found.",
     "unnamed": "Unnamed alumnus",
-    "photoPlaceholder": "Profile photo area",
     "noAcademicDetails": "Erasmus+ alumnus",
     "highlights": "Profile highlights",
     "mobilityHeading": "Erasmus+ experiences",
@@ -368,10 +374,6 @@
     "completedExperiences": "Recorded mobility experiences",
     "destinations": "Destinations",
     "destinationsNote": "Different host countries",
-    "mentoringMeetings": "Mentoring meetings",
-    "pendingMetric": "Count appears when meetings are recorded",
-    "averageRating": "Average rating",
-    "pendingRating": "Appears after ratings are collected",
     "journeyEyebrow": "Alumni journey",
     "noMobilities": "No mobility experiences have been recorded for this alumnus yet.",
     "contactHeading": "Contact and current work",

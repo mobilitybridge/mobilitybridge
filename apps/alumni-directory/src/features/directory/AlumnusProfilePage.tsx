@@ -3,16 +3,15 @@ import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { backend } from '../../backend';
 import type { AlumnusDirectoryRecord } from '../../backend/backend';
+import { safeWebUrl } from '../../lib/safeUrl';
 import { COUNTRIES } from '../import/countries';
 
-type IconName = 'journeys' | 'countries' | 'meetings' | 'rating' | 'mail' | 'phone' | 'work' | 'pin' | 'arrow';
+type IconName = 'journeys' | 'countries' | 'mail' | 'phone' | 'work' | 'pin' | 'arrow';
 
 function Icon({ name, className = 'size-5' }: { name: IconName; className?: string }) {
   const paths: Record<IconName, ReactNode> = {
     journeys: <><path d="M3 7.5h18M5 7.5v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-10"/><path d="m8 7.5 1.5-3h5L16 7.5M9 12h6"/></>,
     countries: <><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></>,
-    meetings: <><path d="M8 10h8M8 14h5"/><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-4 2v-5.5A7.5 7.5 0 1 1 20 11.5Z"/></>,
-    rating: <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>,
     mail: <><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></>,
     phone: <path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 15h2"/>,
     work: <><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/></>,
@@ -60,6 +59,7 @@ export default function AlumnusProfilePage() {
   const name = (rtl ? profile.full_name_ar || profile.full_name_en : profile.full_name_en || profile.full_name_ar) ?? t('profile.unnamed');
   const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('');
   const university = rtl ? profile.home_university?.name_ar || profile.home_university?.name_en : profile.home_university?.name_en || profile.home_university?.name_ar;
+  const linkedin = safeWebUrl(profile.linkedin_url);
   const destinations = new Set(profile.mobilities.map((mobility) => mobility.host_country)).size;
   const details = [
     { icon: 'mail' as const, label: t('fields.email'), value: profile.email, href: profile.email ? `mailto:${profile.email}` : undefined },
@@ -70,7 +70,7 @@ export default function AlumnusProfilePage() {
 
   return <div className="space-y-6 pb-8">
     <Link to="/admin" className="inline-flex min-h-10 items-center gap-2 text-sm font-medium text-olive underline underline-offset-4">
-      {rtl && <Icon name="arrow" className="size-4 rotate-180" />}{t('common.back')}{!rtl && <Icon name="arrow" className="size-4" />}
+      <Icon name="arrow" className="size-4 rotate-180 rtl:rotate-0" />{t('common.back')}
     </Link>
 
     <section className="overflow-hidden rounded-3xl border bg-white shadow-sm">
@@ -83,7 +83,7 @@ export default function AlumnusProfilePage() {
       <div className="px-5 pb-6 sm:px-8 sm:pb-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
-            <div className="-mt-12 flex size-24 shrink-0 items-center justify-center rounded-3xl border-4 border-white bg-[#e8ecdf] text-3xl font-semibold text-olive shadow-md sm:-mt-14 sm:size-28" role="img" aria-label={t('profile.photoPlaceholder')}>
+            <div className="relative z-10 -mt-12 flex size-24 shrink-0 items-center justify-center rounded-3xl border-4 border-white bg-[#e8ecdf] text-3xl font-semibold text-olive shadow-md sm:-mt-14 sm:size-28" aria-hidden="true">
               {initials || <span className="text-muted">?</span>}
             </div>
             <div className="min-w-0 pt-0 sm:pt-2">
@@ -95,17 +95,14 @@ export default function AlumnusProfilePage() {
               {profile.current_country && <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted"><Icon name="pin" className="size-4" />{countryName(profile.current_country)}</p>}
             </div>
           </div>
-          {profile.linkedin_url && <a className="btn-quiet min-h-11 w-full sm:mt-1 sm:w-auto" href={profile.linkedin_url} target="_blank" rel="noreferrer">{t('profile.linkedin')}</a>}
+          {linkedin && <a className="btn-quiet min-h-11 w-full sm:mt-1 sm:w-auto" href={linkedin} target="_blank" rel="noopener noreferrer">{t('profile.linkedin')}</a>}
         </div>
-        <p className="mt-4 text-xs text-muted">{t('profile.photoPlaceholder')}</p>
       </div>
     </section>
 
-    <section aria-label={t('profile.highlights')} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <section aria-label={t('profile.highlights')} className="grid gap-3 sm:grid-cols-2">
       <MetricCard icon="journeys" label={t('profile.mobilityHeading')} value={profile.mobilities.length} note={t('profile.completedExperiences')} />
       <MetricCard icon="countries" label={t('profile.destinations')} value={destinations} note={t('profile.destinationsNote')} />
-      <MetricCard icon="meetings" label={t('profile.mentoringMeetings')} value="—" note={t('profile.pendingMetric')} />
-      <MetricCard icon="rating" label={t('profile.averageRating')} value="—" note={t('profile.pendingRating')} />
     </section>
 
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1.4fr)_minmax(17rem,.8fr)]">

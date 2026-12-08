@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { AlumnusDirectoryRecord, MobilityRecord } from '../../backend/backend';
+import { safeWebUrl } from '../../lib/safeUrl';
 import { countryName } from '../import/countries';
 
 interface AlumnusProfileModalProps {
@@ -239,15 +240,17 @@ export default function AlumnusProfileModal({ alumnus, onClose }: AlumnusProfile
               <div>
                 <dt className="text-xs text-muted">{t('fields.linkedin_url')}</dt>
                 <dd className="font-medium text-ink mt-0.5 truncate">
-                  {alumnus.linkedin_url ? (
+                  {safeWebUrl(alumnus.linkedin_url) ? (
                     <a
-                      href={alumnus.linkedin_url}
+                      href={safeWebUrl(alumnus.linkedin_url)!}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-olive hover:underline inline-flex items-center gap-1"
                     >
                       LinkedIn ↗
                     </a>
+                  ) : alumnus.linkedin_url ? (
+                    <bdi dir="ltr">{alumnus.linkedin_url}</bdi>
                   ) : (
                     '—'
                   )}

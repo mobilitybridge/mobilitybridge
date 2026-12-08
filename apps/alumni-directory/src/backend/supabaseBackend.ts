@@ -44,6 +44,13 @@ function db(): SupabaseClient {
   return client;
 }
 
+const DIRECTORY_SELECT = '*, mobilities(*), universities(id, name_en, name_ar, aliases)';
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function toDirectoryRecord({ universities, ...alumnus }: SupabaseAlumnusRow): AlumnusDirectoryRecord {
+  return { ...alumnus, home_university: universities };
+}
+
 export const supabaseBackend: DataBackend = {
   mode: 'supabase',
 
@@ -105,26 +112,22 @@ export const supabaseBackend: DataBackend = {
     for (let from = 0; ; from += pageSize) {
       const { data, error } = await db()
         .from('alumni')
-        .select('*, mobilities(*), universities(id, name_en, name_ar, aliases)')
+        .select(DIRECTORY_SELECT)
         .order('created_at', { ascending: false })
         .order('id', { ascending: false })
         .range(from, from + pageSize - 1);
       if (error) throw error;
-      const rows = data as unknown as SupabaseAlumnusRow[];
-      for (const row of rows) {
-        const { universities, ...alumnus } = row;
-        all.push({
-          ...alumnus,
-          home_university: universities,
-        });
-      }
+      all.push(...(data as unknown as SupabaseAlumnusRow[]).map(toDirectoryRecord));
       if (data.length < pageSize) return all;
     }
   },
 
   async getAlumnus(id: string): Promise<AlumnusDirectoryRecord | null> {
-    const alumni = await this.listAlumni();
-    return alumni.find((alumnus) => alumnus.id === id) ?? null;
+    // Fetches only this person; an id that isn't a uuid can't exist, so it isn't sent at all.
+    if (!UUID.test(id) || !(await this.isAdmin())) return null;
+    const { data, error } = await db().from('alumni').select(DIRECTORY_SELECT).eq('id', id).maybeSingle();
+    if (error) throw error;
+    return data ? toDirectoryRecord(data as unknown as SupabaseAlumnusRow) : null;
   },
 
   async importBatch(fileName, records) {

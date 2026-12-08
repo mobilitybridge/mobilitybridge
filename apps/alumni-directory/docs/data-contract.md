@@ -21,6 +21,7 @@ For whoever owns the database. The app never talks to a database directly: it go
 | `listUniversities()` | **anyone**, including logged-out visitors (the public form needs the list) | every university: `{ id, name_en, name_ar, aliases }` |
 | `listAlumniForMatching()` | **admins only** | every alumnus, only `{ id, full_name_en, full_name_ar, email, home_university_id }` |
 | `listAlumni()` | **admins only** | every alumnus with their full record, joined `mobilities` array, and `home_university` details |
+| `getAlumnus(id)` | **admins only** | one alumnus in the same shape as `listAlumni()`, or `null` if there's no such id (or the caller isn't an admin). Fetch only that record. |
 | `importBatch(fileName, records)` | **admins only** | `{ batch_id, inserted, merged, skipped, mobilities_added }` |
 | `submitAlumniForm(form)` | **anyone**, including logged-out visitors | nothing; throws `FormSubmissionError` with a `reason` when the form breaks a rule |
 

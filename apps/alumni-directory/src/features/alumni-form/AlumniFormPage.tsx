@@ -2,45 +2,15 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitch from '../../LanguageSwitch';
 import { backend } from '../../backend';
-import type { AlumniFormSubmission, AlumniFormMobility } from '../../backend/backend';
 import { COUNTRIES } from '../import/countries';
-
-type AlumniMobilityInput = Omit<AlumniFormMobility, 'level' | 'academic_year' | 'start_date' | 'end_date'> & {
-  level: NonNullable<AlumniFormMobility['level']> | '';
-  academic_year: string;
-  start_date: string;
-  end_date: string;
-};
-type AlumniFormInput = Omit<AlumniFormSubmission, 'full_name_ar' | 'full_name_en' | 'phone' | 'gender' | 'field_of_study' | 'current_job_title' | 'current_organization' | 'current_country' | 'linkedin_url' | 'story' | 'mobilities'> & {
-  full_name_ar: string;
-  full_name_en: string;
-  phone: string;
-  gender: 'female' | 'male' | '';
-  field_of_study: string;
-  current_job_title: string;
-  current_organization: string;
-  current_country: string;
-  linkedin_url: string;
-  story: string;
-  mobilities: AlumniMobilityInput[];
-};
-
-const emptyMobility = (): AlumniMobilityInput => ({
-  program: 'credit_mobility', level: '', host_country: '', host_institution: '', academic_year: '', start_date: '', end_date: '',
-});
-
-const emptyForm = (): AlumniFormInput => ({
-  full_name_ar: '', full_name_en: '', email: '', phone: '', gender: '', home_university_id: null, field_of_study: '',
-  current_job_title: '', current_organization: '', current_country: '', linkedin_url: '', story: '', consent: true,
-  visibility: 'neo_only', mobilities: [emptyMobility()],
-});
+import { emptyForm, emptyMobility, submitErrorKey, toSubmission, type AlumniFormInput, type AlumniMobilityInput } from './formSubmission';
 
 export default function AlumniFormPage() {
   const { t, i18n } = useTranslation();
   const [form, setForm] = useState(emptyForm);
   const [universities, setUniversities] = useState<{ id: number; name_en: string; name_ar: string | null }[]>([]);
   const [loadError, setLoadError] = useState(false);
-  const [submitError, setSubmitError] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const rtl = i18n.language === 'ar';
@@ -63,32 +33,12 @@ export default function AlumniFormPage() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitting(true);
-    setSubmitError(false);
+    setSubmitError(null);
     try {
-      const submission: AlumniFormSubmission = {
-        ...form,
-        full_name_ar: form.full_name_ar.trim() || null,
-        full_name_en: form.full_name_en.trim() || null,
-        phone: form.phone.trim() || null,
-        gender: form.gender || null,
-        field_of_study: form.field_of_study.trim() || null,
-        current_job_title: form.current_job_title.trim() || null,
-        current_organization: form.current_organization.trim() || null,
-        current_country: form.current_country || null,
-        linkedin_url: form.linkedin_url.trim() || null,
-        story: form.story.trim() || null,
-        mobilities: form.mobilities.map((mobility): AlumniFormMobility => ({
-          ...mobility,
-          level: mobility.level || null,
-          academic_year: mobility.academic_year || null,
-          start_date: mobility.start_date || null,
-          end_date: mobility.end_date || null,
-        })),
-      };
-      await backend.submitAlumniForm(submission);
+      await backend.submitAlumniForm(toSubmission(form));
       setSubmitted(true);
-    } catch {
-      setSubmitError(true);
+    } catch (error) {
+      setSubmitError(submitErrorKey(error));
     } finally {
       setSubmitting(false);
     }
@@ -181,7 +131,7 @@ export default function AlumniFormPage() {
             </div>
           </section>
 
-          {submitError && <p className="rounded-lg bg-error-tint p-3 text-sm text-error" role="alert">{t('alumniForm.submitError')}</p>}
+          {submitError && <p className="rounded-lg bg-error-tint p-3 text-sm text-error" role="alert">{t(submitError)}</p>}
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs leading-5 text-muted">{t('alumniForm.requiredHint')}</p>
             <button type="submit" disabled={submitting} className="btn-primary min-h-12 px-7">{submitting ? t('alumniForm.submitting') : t('alumniForm.submit')}</button>
