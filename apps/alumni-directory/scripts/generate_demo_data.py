@@ -37,6 +37,68 @@ UNIVERSITIES = [
 ]
 UNI_WEIGHTS = [16, 16, 12, 9, 10, 7, 9, 6, 9, 6]
 
+# Every other accredited institution on the Ministry of Higher Education list
+# (https://www.mohe.pna.ps/Higher-Education/Institutions/Universities, checked 2026-12-08), so any
+# alumnus can pick their real home institution. The fake alumni above only use the first ten.
+# Arabic names follow the ministry list. English names come from each institution's own site or
+# partner pages; "ASSUMPTION" marks a name we could not confirm and NEO should check.
+# The live database gets this list from supabase/migrations/20261208000005_add_all_institutions.sql;
+# src/backend/institutions.test.ts checks that the two stay the same.
+OTHER_INSTITUTIONS = [
+    # Universities
+    ("Al-Aqsa University", "جامعة الأقصى", "Gaza", ["الأقصى"]),
+    ("Gaza University", "جامعة غزة", "Gaza", ["GU"]),
+    ("University of Palestine", "جامعة فلسطين", "Gaza", ["UP", "Palestine University"]),
+    ("Palestine Ahliya University", "جامعة فلسطين الأهلية", "Bethlehem", ["PAU", "Ahliya", "الأهلية"]),
+    ("Al-Quds Open University", "جامعة القدس المفتوحة", "Ramallah", ["QOU", "القدس المفتوحة"]),
+    ("Arab Open University - Palestine", "الجامعة العربية المفتوحة - فلسطين", None, ["AOU", "Arab Open University", "العربية المفتوحة"]),
+    ("Al-Istiqlal University", "جامعة الاستقلال", "Jericho", ["Istiqlal", "الاستقلال"]),
+    ("Israa University", "جامعة الإسراء", "Gaza", ["Al-Isra University", "الإسراء"]),
+    ("Al-Zaytoonah University of Science and Technology", "جامعة الزيتونة للعلوم والتكنولوجيا", "Salfit", ["ZUST", "Al-Zaytuna University", "الزيتونة"]),
+    ("Dar Al-Kalima University", "جامعة دار الكلمة للفنون والثقافة", "Bethlehem", ["Dar al-Kalima", "جامعة دار الكلمة", "دار الكلمة"]),
+    ("Nablus University for Vocational and Technical Education", "جامعة نابلس للتعليم المهني والتقني", "Nablus", ["NUVTE", "Nablus Technical University"]),
+    # University colleges
+    ("Palestine Technical College - Deir al-Balah", "كلية فلسطين التقنية - دير البلح", "Deir al-Balah", ["Palestine Technical College", "كلية فلسطين التقنية"]),
+    # ASSUMPTION: UNRWA's college; its staff pages also call it the Faculty of Educational Sciences and Arts.
+    ("University College of Educational Sciences (UNRWA)", "الكلية الجامعية للعلوم التربوية", "Ramallah", ["FESA", "Faculty of Educational Sciences and Arts"]),
+    ("Palestine College of Nursing - Khan Younis", "كلية فلسطين للتمريض - خان يونس", "Khan Younis", ["Palestine College of Nursing", "كلية فلسطين للتمريض"]),
+    ("Bethlehem Bible College", "كلية بيت لحم للكتاب المقدس", "Bethlehem", []),
+    ("University College of Applied Sciences", "الكلية الجامعية للعلوم التطبيقية", "Gaza", ["UCAS"]),
+    ("Modern University College", "الكلية العصرية الجامعية", "Ramallah", ["MUC", "الكلية العصرية"]),
+    ("Makassed University College", "كلية المقاصد الجامعية", "Jerusalem", ["Al-Makassed University College"]),
+    ("Latin Patriarchate Seminary - Beit Jala", "المعهد الإكليريكي لبطريركية اللاتين", "Beit Jala", ["Latin Patriarchate Seminary"]),  # ASSUMPTION: English name
+    ("Capacity Development College", "كلية تنمية القدرات", "Khan Younis", ["College of Ability Development"]),  # ASSUMPTION: English name
+    ("University College of Science and Technology - Khan Younis", "الكلية الجامعية للعلوم والتكنولوجيا - خان يونس", "Khan Younis", ["University College of Science and Technology"]),
+    ("College of Islamic Sciences - Al-Dhahiriya", "كلية العلوم الإسلامية - الظاهرية", "Al-Dhahiriya", []),  # ASSUMPTION: English name
+    ("Al-Ummah University College", "كلية الأمة الجامعية", "Jerusalem", ["Al-Umma College", "كلية الأمة"]),
+    ("Rawdah University College", "كلية الروضة", "Nablus", ["Al-Rawdah College", "كلية الروضة الجامعية"]),
+    ("College of Islamic Sciences and Studies - Qalqilya", "كلية العلوم والدراسات الإسلامية - قلقيلية", "Qalqilya", []),  # ASSUMPTION: English name
+    ("College of Islamic Da'wa - Gaza", "كلية الدعوة الإسلامية - غزة", "Gaza", []),  # ASSUMPTION: English name
+    ("Wajdi Nihad Abu Gharbieh College", "كلية وجدي نهاد أبو غربية", None, []),  # ASSUMPTION: English name
+    ("Smart University College for Modern Education", "الكلية الذكية الجامعية للتعليم الحديث", "Hebron", ["Smart University College"]),
+    ("Arab College of Applied Sciences", "الكلية العربية للعلوم التطبيقية", None, []),
+    ("International University College of Science and Health", "الكلية الدولية الجامعية للعلوم والصحة", None, []),  # ASSUMPTION: English name
+    # Intermediate (community) colleges
+    ("Ibrahimieh Community College", "كلية المجتمع الإبراهيمية", "Jerusalem", ["Ibrahimieh College", "الكلية الإبراهيمية"]),
+    ("Community Health College", "كلية صحة المجتمع", None, []),  # ASSUMPTION: English name
+    ("In'ash El-Usra College", "كلية إنعاش الأسرة", "Al-Bireh", []),  # ASSUMPTION: English name
+    ("Hebron Nursing College", "كلية الخليل للتمريض", "Hebron", []),
+    ("Hisham Hijjawi College of Technology", "كلية هشام حجاوي التكنولوجية", "Nablus", ["Hijjawi College"]),
+    ("An-Najah Community College", "كلية مجتمع النجاح الوطنية", "Nablus", ["كلية مجتمع النجاح"]),  # ASSUMPTION: English name
+    ("Al-Hajja Andaleeb Al-Amad College for Nursing and Midwifery", "كلية الحاجة عندليب العمد", "Nablus", ["Andaleeb Al-Amad College"]),
+    ("Al-Azhar College of Intermediate Studies", "كلية الدراسات المتوسطة - الأزهر", "Gaza", []),  # ASSUMPTION: English name
+    ("Al-Aqsa Community College for Intermediate Studies", "كلية مجتمع الأقصى للدراسات المتوسطة", "Gaza", []),
+    ("Gaza Community College for Tourism Studies", "كلية مجتمع غزة للدراسات السياحية", "Gaza", []),  # ASSUMPTION: English name
+    ("Gaza Training College (UNRWA)", "كلية مجتمع غزة - الوكالة", "Gaza", ["Gaza Training Centre"]),  # ASSUMPTION: English name
+    # ASSUMPTION: UNRWA's women's college in Al-Tireh, also called the Ramallah Women's Training Centre.
+    ("College of Educational Sciences - Al-Tireh (UNRWA)", "كلية العلوم التربوية - الطيرة", "Ramallah", ["Ramallah Women's Training Centre", "RWTC"]),
+    ("Khan Younis Training College (UNRWA)", "كلية تدريب خان يونس", "Khan Younis", ["KYTC", "Khan Younis Training College"]),
+    ("Talitha Kumi Community College", "كلية مجتمع طاليتا قومي", "Beit Jala", []),
+    ("Caritas Hospital Nursing College", "كلية التمريض - مستشفى الكاريتاس", None, []),  # ASSUMPTION: English name
+    ("Yabous College - Jenin", "كلية يبوس - جنين", "Jenin", ["كلية يبوس"]),  # ASSUMPTION: English name
+]
+INSTITUTIONS = UNIVERSITIES + OTHER_INSTITUTIONS
+
 # (ISO code, English name, Arabic name, host institutions, weight)
 HOSTS = [
     ("RO", "Romania", "رومانيا", ["Dunărea de Jos University of Galați", "Babeș-Bolyai University", "University of Bucharest"], 14),
@@ -187,12 +249,9 @@ def write_seed(people):
     lines = [
         "-- FAKE demo data, generated by scripts/generate_demo_data.py. Do not edit by hand.",
         "-- Every person is invented; emails use example.com and there are no phone numbers.",
+        "-- The universities themselves come from supabase/migrations/20261208000005_add_all_institutions.sql.",
         "",
     ]
-    for name_en, name_ar, city, aliases in UNIVERSITIES:
-        lines.append(f"insert into public.universities (name_en, name_ar, city, aliases) values "
-                     f"({sql(name_en)}, {sql(name_ar)}, {sql(city)}, {sql(aliases)});")
-    lines.append("")
     for p in people:
         consent_at = f"'{p['created_at']}'::timestamptz" if p["consent"] else "null"
         lines.append(
@@ -218,11 +277,11 @@ def write_seed(people):
 
 
 def write_demo_json(people):
-    """The seed as JSON for demo mode. University ids follow the order above, as in a fresh database."""
-    uni_id = {u[0]: i + 1 for i, u in enumerate(UNIVERSITIES)}
+    """The seed as JSON for demo mode. Institution ids follow the order above, as in a fresh database."""
+    uni_id = {u[0]: i + 1 for i, u in enumerate(INSTITUTIONS)}
     data = {
         "universities": [
-            {"id": i + 1, "name_en": u[0], "name_ar": u[1], "city": u[2], "aliases": u[3]} for i, u in enumerate(UNIVERSITIES)
+            {"id": i + 1, "name_en": u[0], "name_ar": u[1], "city": u[2], "aliases": u[3]} for i, u in enumerate(INSTITUTIONS)
         ],
         "alumni": [
             {

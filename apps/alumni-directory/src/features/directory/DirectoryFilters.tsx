@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { universityOptions } from '../../lib/universityOptions';
 import type { UniversityRef } from '../import/normalize';
 import { COUNTRIES } from '../import/countries';
 import type { DirectoryFilterState } from './types';
@@ -134,9 +135,9 @@ export default function DirectoryFilters({
             className="field py-1.5 text-xs truncate"
           >
             <option value="">{t('directory.filters.allHomeUniversities')}</option>
-            {universities.map((u) => (
-              <option key={u.id} value={u.id}>
-                {language === 'ar' && u.name_ar ? u.name_ar : u.name_en}
+            {universityOptions(universities, language).map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.label}
               </option>
             ))}
           </select>

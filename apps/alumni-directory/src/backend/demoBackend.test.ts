@@ -76,7 +76,7 @@ describe('demoBackend', () => {
 
     // Sign in as admin
     await demoBackend.signIn('admin@example.com', 'secret');
-    expect(await demoBackend.listUniversities()).toHaveLength(10);
+    expect(await demoBackend.listUniversities()).toHaveLength(56);
     expect(await demoBackend.listAlumniForMatching()).toHaveLength(203);
 
     const alumni = await demoBackend.listAlumni();
