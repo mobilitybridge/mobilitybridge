@@ -8,6 +8,8 @@ interface DashboardChartsProps {
 
 export default function DashboardCharts({ stats }: DashboardChartsProps) {
   const { t, i18n } = useTranslation();
+  // dashboardStats groups mobilities without a year under 'Unknown'; show that bucket in the reader's language.
+  const yearLabel = (year: string) => (year === 'Unknown' ? t('dashboard.charts.yearNotGiven') : year);
   const language = i18n.language === 'ar' ? 'ar' : 'en';
 
   const maxCountryAlumni = Math.max(...stats.countries.map((c) => c.uniqueAlumniCount), 1);
@@ -56,9 +58,8 @@ export default function DashboardCharts({ stats }: DashboardChartsProps) {
                       <span className="font-mono text-muted">({c.countryCode})</span>
                     </span>
                     <span className="text-muted tabular-nums">
-                      <strong className="text-ink font-semibold">{c.uniqueAlumniCount}</strong>{' '}
-                      {t('dashboard.charts.uniqueAlumni', { count: c.uniqueAlumniCount })}{' '}
-                      <span className="text-muted/60">({c.mobilitiesCount} {t('dashboard.charts.trips')})</span>
+                      <strong className="text-ink font-semibold">{t('dashboard.charts.uniqueAlumni', { count: c.uniqueAlumniCount })}</strong>{' '}
+                      <span className="text-muted/60">({t('dashboard.charts.tripsCount', { count: c.mobilitiesCount })})</span>
                     </span>
                   </div>
 
@@ -92,8 +93,7 @@ export default function DashboardCharts({ stats }: DashboardChartsProps) {
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-medium text-ink truncate max-w-[240px] sm:max-w-xs">{name}</span>
                     <span className="text-muted tabular-nums whitespace-nowrap">
-                      <strong className="text-ink font-semibold">{u.uniqueAlumniCount}</strong>{' '}
-                      {t('dashboard.charts.uniqueAlumni', { count: u.uniqueAlumniCount })}{' '}
+                      <strong className="text-ink font-semibold">{t('dashboard.charts.uniqueAlumni', { count: u.uniqueAlumniCount })}</strong>{' '}
                       <span className="text-muted/60">({u.percentageOfAlumni.toFixed(1)}%)</span>
                     </span>
                   </div>
@@ -140,11 +140,11 @@ export default function DashboardCharts({ stats }: DashboardChartsProps) {
                     <div
                       className="w-full bg-olive/85 group-hover:bg-olive transition-all rounded-t-md"
                       style={{ height: `${heightPct}%` }}
-                      title={`${y.academicYear}: ${y.mobilitiesCount} mobilities (${y.uniqueAlumniCount} unique alumni)`}
+                      title={`${yearLabel(y.academicYear)}: ${t('dashboard.charts.mobilitiesCount', { count: y.mobilitiesCount })} · ${t('dashboard.charts.uniqueAlumni', { count: y.uniqueAlumniCount })}`}
                     />
                   </div>
                   <span className="text-[11px] font-mono text-muted tabular-nums whitespace-nowrap pt-1">
-                    {y.academicYear}
+                    {yearLabel(y.academicYear)}
                   </span>
                 </div>
               );
