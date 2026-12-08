@@ -5,6 +5,7 @@ import LoginPage from './features/admin/LoginPage';
 import AlumniFormPage from './features/alumni-form/AlumniFormPage';
 import DashboardPage from './features/dashboard/DashboardPage';
 import DirectoryPage from './features/directory/DirectoryPage';
+import AlumnusProfilePage from './features/directory/AlumnusProfilePage';
 import ImportPage from './features/import/ImportPage';
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         }
       >
         <Route index element={<DirectoryPage />} />
+        <Route path="alumni/:id" element={<AlumnusProfilePage />} />
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="import" element={<ImportPage />} />
       </Route>

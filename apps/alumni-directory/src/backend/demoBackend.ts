@@ -6,7 +6,7 @@
 
 import type { ImportRecord } from '../features/import/dedupe';
 import type { UniversityRef } from '../features/import/normalize';
-import type { DataBackend, ImportResult, SessionUser } from './backend';
+import type { AlumniFormInput, AlumniProfile, DataBackend, ImportResult, SessionUser } from './backend';
 
 export interface DemoAlumnus {
   id: string;
@@ -33,8 +33,8 @@ export interface DemoAlumnus {
 
 export interface DemoMobility {
   alumni_id: string;
-  program: string;
-  level: string | null;
+  program: 'credit_mobility' | 'erasmus_mundus' | 'staff_mobility' | 'other';
+  level: 'bachelor' | 'master' | 'phd' | 'staff' | null;
   host_country: string;
   host_institution: string;
   academic_year: string | null;
@@ -206,6 +206,43 @@ export const demoBackend: DataBackend = {
   async listUniversities() {
     const data = await load();
     return [...data.universities].sort((a, b) => a.name_en.localeCompare(b.name_en));
+  },
+
+  async submitAlumniForm(input: AlumniFormInput) {
+    const data = await load();
+    const duplicate = data.alumni.find((alumnus) => alumnus.email?.toLowerCase() === input.email.trim().toLowerCase());
+    const id = crypto.randomUUID();
+    data.alumni.push({
+      id, full_name_ar: input.full_name_ar.trim() || null, full_name_en: input.full_name_en.trim() || null,
+      email: input.email.trim().toLowerCase(), phone: input.phone.trim() || null, gender: input.gender || null,
+      home_university_id: input.home_university_id, field_of_study: input.field_of_study.trim() || null,
+      current_job_title: input.current_job_title.trim() || null, current_organization: input.current_organization.trim() || null,
+      current_country: input.current_country || null, linkedin_url: input.linkedin_url.trim() || null,
+      story: input.story.trim() || null, consent_given_at: new Date().toISOString(), visibility: input.visibility,
+      source: 'self', import_batch_id: null, possible_duplicate_of: duplicate?.id ?? null, verified: false,
+      created_at: new Date().toISOString(),
+    });
+    for (const mobility of input.mobilities) {
+      data.mobilities.push({
+        alumni_id: id, program: mobility.program, level: mobility.level || null,
+        host_country: mobility.host_country.toUpperCase(), host_institution: mobility.host_institution.trim(),
+        academic_year: mobility.academic_year || null, start_date: mobility.start_date || null,
+        end_date: mobility.end_date || null,
+      });
+    }
+  },
+
+  async getAlumnus(id): Promise<AlumniProfile | null> {
+    const data = await load();
+    const alumnus = data.alumni.find((entry) => entry.id === id);
+    if (!alumnus) return null;
+    const university = data.universities.find((entry) => entry.id === alumnus.home_university_id);
+    return {
+      ...alumnus,
+      university_name_en: university?.name_en ?? null,
+      university_name_ar: university?.name_ar ?? null,
+      mobilities: data.mobilities.filter((mobility) => mobility.alumni_id === id).map(({ alumni_id: _id, ...mobility }) => mobility),
+    };
   },
 
   async listAlumniForMatching() {

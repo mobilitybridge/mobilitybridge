@@ -9,7 +9,7 @@ For whoever owns the database. The app never talks to a database directly: it go
 
 **Using another database** (Firebase, Spring Boot, anything): write `src/backend/<name>Backend.ts` that implements `DataBackend`, and pick it in [`src/backend/index.ts`](../src/backend/index.ts). No screen or import code changes. Your adapter is correct when `npm test` passes with the demo sheet scenario pointed at it (see "Check your adapter" below).
 
-## The eight methods
+## Backend methods
 
 | Method | Who may call it | Must return |
 | --- | --- | --- |
@@ -19,10 +19,12 @@ For whoever owns the database. The app never talks to a database directly: it go
 | `signOut()` | anyone | nothing |
 | `isAdmin()` | signed in | `true` only for NEO admins |
 | `listUniversities()` | **anyone**, including logged-out visitors (the public form needs the list) | every university: `{ id, name_en, name_ar, aliases }` |
+| `submitAlumniForm(input)` | anyone | submits the form through `submit_alumni_form`; duplicates are flagged for admin review and never overwrite an existing profile |
+| `getAlumnus(id)` | **admins only** | one alumnus with home university and all mobility records, or `null` |
 | `listAlumniForMatching()` | **admins only** | every alumnus, only `{ id, full_name_en, full_name_ar, email, home_university_id }` |
 | `importBatch(fileName, records)` | **admins only** | `{ batch_id, inserted, merged, skipped, mobilities_added }` |
 
-"Admins only" has to be enforced by the database or server, not just the screen. A logged-out visitor or a signed-in non-admin must get nothing back from those two methods.
+"Admins only" has to be enforced by the database or server, not just the screen. A logged-out visitor or a signed-in non-admin must get nothing back from profile reads and matching methods. Public submissions must go through the database function; the browser must not write alumni tables directly.
 
 ## Records sent to `importBatch`
 

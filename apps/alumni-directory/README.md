@@ -4,7 +4,8 @@ A central directory of Palestinian Erasmus+ alumni for the National Erasmus+ Off
 
 | Route | Who | Status |
 | --- | --- | --- |
-| `/` | Alumni: register or update (public form) | **Ameer**, placeholder |
+| `/` | Alumni: register or update (public form) | **Ameer**, implemented |
+| `/admin/alumni/:id` | Alumni profile with all mobility history | **Ameer**, implemented |
 | `/admin/login` | NEO sign in | Done |
 | `/admin` | Directory: search, filters, profile, export | **Salem**, placeholder |
 | `/admin/dashboard` | Counts by country, university, year, program | **Salem**, placeholder |
@@ -15,7 +16,7 @@ A central directory of Palestinian Erasmus+ alumni for the National Erasmus+ Off
 ```bash
 cd apps/alumni-directory
 npm install
-npm run demo        # http://localhost:5173/#/admin/login, any email and password
+npm run demo        # http://localhost:5173/, submit the public form or visit /admin/login
 ```
 
 Demo mode keeps 203 fake alumni in the browser and resets on reload. A banner on every screen says so. Use it to build and test screens before the database is ready, and as the fallback at the NEO meeting, because it needs no internet. `npm run build:demo` makes a static copy in `dist/` that opens from any folder or file host.

@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { ExistingAlumnus } from '../features/import/dedupe';
-import type { DataBackend, ImportResult } from './backend';
+import type { AlumniFormInput, AlumniProfile, DataBackend, ImportResult } from './backend';
 
 let client: SupabaseClient | null = null;
 
@@ -49,6 +49,24 @@ export const supabaseBackend: DataBackend = {
     const { data, error } = await db().from('universities').select('id, name_en, name_ar, aliases').order('name_en');
     if (error) throw error;
     return data;
+  },
+
+  async submitAlumniForm(input: AlumniFormInput) {
+    const { error } = await db().rpc('submit_alumni_form', { p: input });
+    if (error) throw error;
+  },
+
+  async getAlumnus(id): Promise<AlumniProfile | null> {
+    const { data, error } = await db().from('alumni').select('*, universities(name_en, name_ar), mobilities(*)').eq('id', id).maybeSingle();
+    if (error) throw error;
+    if (!data) return null;
+    const { universities, mobilities, ...alumnus } = data;
+    return {
+      ...alumnus,
+      university_name_en: universities?.name_en ?? null,
+      university_name_ar: universities?.name_ar ?? null,
+      mobilities: mobilities as AlumniProfile['mobilities'],
+    } as AlumniProfile;
   },
 
   async listAlumniForMatching() {
