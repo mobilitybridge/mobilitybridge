@@ -231,10 +231,14 @@
       "programsHint": "Breakdown of mobility opportunities by program type",
       "levels": "Distribution by Study Level",
       "levelsHint": "Breakdown of mobilities by academic study level",
-      "uniqueAlumni": "{{count}} alumni",
-      "mobilitiesCount": "{{count}} mobilities",
-      "trips": "trips",
-      "share": "% of total"
+      "share": "% of total",
+      "uniqueAlumni_one": "{{count}} alumnus",
+      "uniqueAlumni_other": "{{count}} alumni",
+      "mobilitiesCount_one": "{{count}} mobility",
+      "mobilitiesCount_other": "{{count}} mobilities",
+      "tripsCount_one": "{{count}} trip",
+      "tripsCount_other": "{{count}} trips",
+      "yearNotGiven": "Year not given"
     }
   },
   "fields": {
@@ -379,6 +383,7 @@
     "contactHeading": "Contact and current work",
     "currentRole": "Current role",
     "noContactDetails": "The alumnus has not added contact or work details yet.",
-    "storyEyebrow": "From the experience"
+    "storyEyebrow": "From the experience",
+    "linkedin": "LinkedIn profile"
   }
 }

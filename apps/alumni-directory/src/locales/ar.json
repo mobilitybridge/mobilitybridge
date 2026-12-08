@@ -243,10 +243,26 @@
       "programsHint": "توزيع فرص التبادل حسب نوع البرنامج",
       "levels": "التوزيع حسب المرحلة الدراسية",
       "levelsHint": "توزيع التبادلات حسب المستوى الأكاديمي",
-      "uniqueAlumni": "{{count}} خريج",
-      "mobilitiesCount": "{{count}} تبادل",
-      "trips": "رحلات",
-      "share": "من الإجمالي"
+      "share": "من الإجمالي",
+      "uniqueAlumni_zero": "لا خريجين",
+      "uniqueAlumni_one": "خريج واحد",
+      "uniqueAlumni_two": "خريجان",
+      "uniqueAlumni_few": "{{count}} خريجين",
+      "uniqueAlumni_many": "{{count}} خريجًا",
+      "uniqueAlumni_other": "{{count}} خريج",
+      "mobilitiesCount_zero": "لا تبادلات",
+      "mobilitiesCount_one": "تبادل واحد",
+      "mobilitiesCount_two": "تبادلان",
+      "mobilitiesCount_few": "{{count}} تبادلات",
+      "mobilitiesCount_many": "{{count}} تبادلًا",
+      "mobilitiesCount_other": "{{count}} تبادل",
+      "tripsCount_zero": "لا رحلات",
+      "tripsCount_one": "رحلة واحدة",
+      "tripsCount_two": "رحلتان",
+      "tripsCount_few": "{{count}} رحلات",
+      "tripsCount_many": "{{count}} رحلة",
+      "tripsCount_other": "{{count}} رحلة",
+      "yearNotGiven": "لم يُذكر العام"
     }
   },
   "fields": {
@@ -403,6 +419,7 @@
     "contactHeading": "معلومات التواصل والعمل",
     "currentRole": "العمل الحالي",
     "noContactDetails": "لم يضف الخريج معلومات تواصل أو عمل بعد.",
-    "storyEyebrow": "من التجربة"
+    "storyEyebrow": "من التجربة",
+    "linkedin": "الملف على لينكدإن"
   }
 }
