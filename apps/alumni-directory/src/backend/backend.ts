@@ -55,6 +55,54 @@ export interface AlumnusDirectoryRecord {
   home_university?: UniversityRef | null;
 }
 
+/** One exchange as the public alumni form sends it. Field names match the database. */
+export interface AlumniFormMobility {
+  program: 'credit_mobility' | 'erasmus_mundus' | 'staff_mobility' | 'other';
+  level?: 'bachelor' | 'master' | 'phd' | 'staff' | null;
+  /** Two-letter ISO code, e.g. "RO". */
+  host_country: string;
+  host_institution: string;
+  /** "2023/2024" */
+  academic_year?: string | null;
+  /** "YYYY-MM-DD" */
+  start_date?: string | null;
+  end_date?: string | null;
+}
+
+/** What the public alumni form sends. At least one name, a valid email, consent and one mobility are required. */
+export interface AlumniFormSubmission {
+  full_name_en?: string | null;
+  full_name_ar?: string | null;
+  email: string;
+  phone?: string | null;
+  gender?: 'female' | 'male' | null;
+  home_university_id?: number | null;
+  field_of_study?: string | null;
+  current_job_title?: string | null;
+  current_organization?: string | null;
+  /** Two-letter ISO code of where they live now. */
+  current_country?: string | null;
+  linkedin_url?: string | null;
+  story?: string | null;
+  /** Who may see the record. Defaults to NEO staff only. */
+  visibility?: 'neo_only' | 'alumni' | 'public';
+  consent: boolean;
+  mobilities: AlumniFormMobility[];
+}
+
+/** Why a form submission was refused, so the form can show the matching message. */
+export type FormRejection = 'consent_required' | 'invalid_email' | 'name_required' | 'mobility_required' | 'invalid_value';
+
+export class FormSubmissionError extends Error {
+  readonly reason: FormRejection;
+
+  constructor(reason: FormRejection) {
+    super(`alumni form rejected: ${reason}`);
+    this.name = 'FormSubmissionError';
+    this.reason = reason;
+  }
+}
+
 export interface DataBackend {
   /** 'demo' keeps fake data in the browser and resets on reload. */
   mode: 'supabase' | 'demo';
@@ -73,4 +121,10 @@ export interface DataBackend {
   listAlumni(): Promise<AlumnusDirectoryRecord[]>;
   /** Saves all records in one transaction: all of them or none. */
   importBatch(fileName: string, records: ImportRecord[]): Promise<ImportResult>;
+  /**
+   * Saves a public form submission as a new record. Anyone may call it, signed in or not. It never
+   * changes an existing record: a repeated email is saved again and flagged as a possible duplicate
+   * for NEO to review. Throws FormSubmissionError when the form breaks a rule.
+   */
+  submitAlumniForm(form: AlumniFormSubmission): Promise<void>;
 }

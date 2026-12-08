@@ -1,7 +1,8 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { ExistingAlumnus } from '../features/import/dedupe';
 import type { UniversityRef } from '../features/import/normalize';
-import type { AlumnusDirectoryRecord, DataBackend, ImportResult, MobilityRecord } from './backend';
+import { rejectionFromDatabase, validateAlumniForm } from './alumniForm';
+import { FormSubmissionError, type AlumnusDirectoryRecord, type DataBackend, type ImportResult, type MobilityRecord } from './backend';
 
 interface SupabaseAlumnusRow {
   id: string;
@@ -125,5 +126,17 @@ export const supabaseBackend: DataBackend = {
     const { data, error } = await db().rpc('import_alumni_batch', { p_file_name: fileName, p_records: records });
     if (error) throw error;
     return data as ImportResult;
+  },
+
+  async submitAlumniForm(form) {
+    // Checked here first so the form gets a clear reason without a round trip; the database
+    // enforces the same rules again, and its refusals map to the same reasons.
+    const rejection = validateAlumniForm(form);
+    if (rejection) throw new FormSubmissionError(rejection);
+    const { error } = await db().rpc('submit_alumni_form', { p: form });
+    if (error) {
+      const reason = rejectionFromDatabase(error);
+      throw reason ? new FormSubmissionError(reason) : error;
+    }
   },
 };
