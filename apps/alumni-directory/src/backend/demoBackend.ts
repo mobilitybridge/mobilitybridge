@@ -228,6 +228,11 @@ export const demoBackend: DataBackend = {
     }));
   },
 
+  async getAlumnus(id: string): Promise<AlumnusDirectoryRecord | null> {
+    const alumni = await this.listAlumni();
+    return alumni.find((alumnus) => alumnus.id === id) ?? null;
+  },
+
   async importBatch(_fileName, records) {
     const data = await load();
     batchCounter++;

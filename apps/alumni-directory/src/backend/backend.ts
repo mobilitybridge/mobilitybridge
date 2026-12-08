@@ -119,6 +119,8 @@ export interface DataBackend {
   listAlumniForMatching(): Promise<ExistingAlumnus[]>;
   /** Everyone in the directory with complete mobility history and home university details (admins only). */
   listAlumni(): Promise<AlumnusDirectoryRecord[]>;
+  /** Returns one alumnus from the admin-only directory. */
+  getAlumnus(id: string): Promise<AlumnusDirectoryRecord | null>;
   /** Saves all records in one transaction: all of them or none. */
   importBatch(fileName: string, records: ImportRecord[]): Promise<ImportResult>;
   /**

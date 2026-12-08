@@ -30,7 +30,64 @@
     "signingIn": "Signing in…"
   },
   "alumniForm": {
-    "title": "Erasmus+ alumni: register or update your information"
+    "title": "Erasmus+ alumni: register or update your information",
+    "eyebrow": "Your experience helps the next generation",
+    "intro": "Share your journey with the National Erasmus+ Office. Required fields are marked by your browser. You can choose how your information is shared.",
+    "personalHeading": "About you",
+    "mobilityHeading": "Your Erasmus+ experience",
+    "mobilityHint": "Add every Erasmus+ mobility you have completed.",
+    "addMobility": "Add another mobility",
+    "removeMobility": "Remove this mobility",
+    "mobilityNumber": "Experience {{count}}",
+    "currentHeading": "What you do now",
+    "currentCountry": "Current country",
+    "story": "A note about your experience",
+    "consentHeading": "Your consent and privacy",
+    "consentText": "I agree that the National Erasmus+ Office may store and use the information I provided for the alumni directory, according to my sharing choice below.",
+    "visibility": {
+      "neo_only": {
+        "label": "NEO only",
+        "description": "Only authorised NEO staff can see your profile."
+      },
+      "alumni": {
+        "label": "Alumni community",
+        "description": "Share your profile with other registered alumni."
+      },
+      "public": {
+        "label": "Public",
+        "description": "Marks your profile for public sharing when a public directory is enabled."
+      }
+    },
+    "program": {
+      "credit_mobility": "Credit mobility",
+      "erasmus_mundus": "Erasmus Mundus",
+      "staff_mobility": "Staff mobility",
+      "other": "Other"
+    },
+    "level": {
+      "bachelor": "Bachelor’s",
+      "master": "Master’s",
+      "phd": "Doctorate",
+      "staff": "Staff"
+    },
+    "choose": "Choose…",
+    "female": "Female",
+    "male": "Male",
+    "requiredHint": "Your email, one name, and at least one mobility are required.",
+    "submit": "Submit my information",
+    "submitting": "Submitting…",
+    "submitError": "We couldn’t submit your information. Please check your connection and try again.",
+    "universitiesError": "We couldn’t load the university list. Please refresh and try again.",
+    "successTitle": "Thank you for sharing your story",
+    "successBody": "Your information has been sent securely to the National Erasmus+ Office. If your email is already in the directory, the team will review your new submission.",
+    "submitAnother": "Submit another profile",
+    "errors": {
+      "consent_required": "Please tick the consent box to send your details.",
+      "invalid_email": "Check your email address. It should look like name@example.com.",
+      "name_required": "Write your name in Arabic or English.",
+      "mobility_required": "Add at least one Erasmus+ experience.",
+      "invalid_value": "Some details aren't in the right format. Check the academic year (like 2024/2025), the dates, and that each experience has a host university."
+    }
   },
   "directory": {
     "title": "Alumni directory",
@@ -301,5 +358,27 @@
   "demo": {
     "banner": "Demo mode: fake data, kept only in this browser tab. Nothing is saved, and reloading starts over.",
     "signInHint": "Demo mode: any email and password will sign you in."
+  },
+  "profile": {
+    "viewFullPage": "Open full profile",
+    "eyebrow": "Alumni profile",
+    "notFound": "This alumni profile could not be found.",
+    "unnamed": "Unnamed alumnus",
+    "noAcademicDetails": "Erasmus+ alumnus",
+    "highlights": "Profile highlights",
+    "mobilityHeading": "Erasmus+ experiences",
+    "mobilityCount_one": "{{count}} mobility",
+    "mobilityCount_other": "{{count}} mobilities",
+    "yearNotProvided": "Year not provided",
+    "dates": "Dates",
+    "completedExperiences": "Recorded mobility experiences",
+    "destinations": "Destinations",
+    "destinationsNote": "Different host countries",
+    "journeyEyebrow": "Alumni journey",
+    "noMobilities": "No mobility experiences have been recorded for this alumnus yet.",
+    "contactHeading": "Contact and current work",
+    "currentRole": "Current role",
+    "noContactDetails": "The alumnus has not added contact or work details yet.",
+    "storyEyebrow": "From the experience"
   }
 }
