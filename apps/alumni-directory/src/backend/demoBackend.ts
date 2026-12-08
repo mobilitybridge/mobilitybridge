@@ -3,10 +3,12 @@
 // from the same state, with or without Wi-Fi. importBatch follows the same rules as the SQL
 // function public.import_alumni_batch (see docs/data-contract.md): on the demo sheet both give
 // 15 inserted, 2 merged, 18 mobilities added (checked against PostgreSQL; pinned in demoBackend.test.ts).
+// submitAlumniForm follows public.submit_alumni_form through the rules in alumniForm.ts.
 
 import type { ImportRecord } from '../features/import/dedupe';
 import type { UniversityRef } from '../features/import/normalize';
-import type { AlumnusDirectoryRecord, DataBackend, ImportResult, SessionUser } from './backend';
+import { applyFormSubmission, validateAlumniForm } from './alumniForm';
+import { FormSubmissionError, type AlumnusDirectoryRecord, type DataBackend, type ImportResult, type SessionUser } from './backend';
 
 export interface DemoAlumnus {
   id: string;
@@ -232,5 +234,12 @@ export const demoBackend: DataBackend = {
     const { data: next, result } = applyImport(data, batchCounter, records, new Date().toISOString(), () => crypto.randomUUID());
     store = next;
     return result;
+  },
+
+  async submitAlumniForm(form) {
+    const data = await load();
+    const rejection = validateAlumniForm(form, new Set(data.universities.map((u) => u.id)));
+    if (rejection) throw new FormSubmissionError(rejection);
+    store = applyFormSubmission(data, form, new Date().toISOString(), () => crypto.randomUUID());
   },
 };
