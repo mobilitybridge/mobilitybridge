@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { backend } from '../../backend';
-import type { AlumniProfile } from '../../backend/backend';
+import type { AlumnusDirectoryRecord } from '../../backend/backend';
 import { COUNTRIES } from '../import/countries';
 
 type IconName = 'journeys' | 'countries' | 'meetings' | 'rating' | 'mail' | 'phone' | 'work' | 'pin' | 'arrow';
@@ -37,7 +37,7 @@ function MetricCard({ icon, label, value, note }: { icon: IconName; label: strin
 export default function AlumnusProfilePage() {
   const { t, i18n } = useTranslation();
   const { id = '' } = useParams();
-  const [profile, setProfile] = useState<AlumniProfile | null>(null);
+  const [profile, setProfile] = useState<AlumnusDirectoryRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
   const rtl = i18n.language === 'ar';
@@ -59,7 +59,7 @@ export default function AlumnusProfilePage() {
   };
   const name = (rtl ? profile.full_name_ar || profile.full_name_en : profile.full_name_en || profile.full_name_ar) ?? t('profile.unnamed');
   const initials = name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join('');
-  const university = rtl ? profile.university_name_ar || profile.university_name_en : profile.university_name_en || profile.university_name_ar;
+  const university = rtl ? profile.home_university?.name_ar || profile.home_university?.name_en : profile.home_university?.name_en || profile.home_university?.name_ar;
   const destinations = new Set(profile.mobilities.map((mobility) => mobility.host_country)).size;
   const details = [
     { icon: 'mail' as const, label: t('fields.email'), value: profile.email, href: profile.email ? `mailto:${profile.email}` : undefined },

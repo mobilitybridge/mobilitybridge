@@ -70,10 +70,30 @@ describe('demoBackend', () => {
   });
 
   it('serves the seed and saves an import in memory', async () => {
+    // When signed out, listAlumni returns empty list
+    await demoBackend.signOut();
+    expect(await demoBackend.listAlumni()).toHaveLength(0);
+
+    // Sign in as admin
+    await demoBackend.signIn('admin@example.com', 'secret');
     expect(await demoBackend.listUniversities()).toHaveLength(10);
     expect(await demoBackend.listAlumniForMatching()).toHaveLength(203);
+
+    const alumni = await demoBackend.listAlumni();
+    expect(alumni).toHaveLength(203);
+    const totalMobilities = alumni.reduce((sum, a) => sum + a.mobilities.length, 0);
+    expect(totalMobilities).toBe(242);
+
+    // Verify multi-mobility alumnus
+    const multi = alumni.find((a) => a.id === 'c8559664-6429-5506-b6ac-06d50c4584f8');
+    expect(multi).toBeDefined();
+    expect(multi?.mobilities).toHaveLength(2);
+    expect(multi?.home_university?.name_en).toBe('Arab American University');
+
     const result = await demoBackend.importBatch('neo_sample_messy.csv', demoSheetRecords());
     expect(result).toMatchObject({ inserted: 15, merged: 2 });
     expect(await demoBackend.listAlumniForMatching()).toHaveLength(218);
+    const updatedAlumni = await demoBackend.listAlumni();
+    expect(updatedAlumni).toHaveLength(218);
   });
 });

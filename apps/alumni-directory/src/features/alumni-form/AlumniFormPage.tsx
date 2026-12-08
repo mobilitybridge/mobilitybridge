@@ -2,8 +2,28 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitch from '../../LanguageSwitch';
 import { backend } from '../../backend';
-import type { AlumniFormInput, AlumniMobilityInput } from '../../backend/backend';
+import type { AlumniFormSubmission, AlumniFormMobility } from '../../backend/backend';
 import { COUNTRIES } from '../import/countries';
+
+type AlumniMobilityInput = Omit<AlumniFormMobility, 'level' | 'academic_year' | 'start_date' | 'end_date'> & {
+  level: NonNullable<AlumniFormMobility['level']> | '';
+  academic_year: string;
+  start_date: string;
+  end_date: string;
+};
+type AlumniFormInput = Omit<AlumniFormSubmission, 'full_name_ar' | 'full_name_en' | 'phone' | 'gender' | 'field_of_study' | 'current_job_title' | 'current_organization' | 'current_country' | 'linkedin_url' | 'story' | 'mobilities'> & {
+  full_name_ar: string;
+  full_name_en: string;
+  phone: string;
+  gender: 'female' | 'male' | '';
+  field_of_study: string;
+  current_job_title: string;
+  current_organization: string;
+  current_country: string;
+  linkedin_url: string;
+  story: string;
+  mobilities: AlumniMobilityInput[];
+};
 
 const emptyMobility = (): AlumniMobilityInput => ({
   program: 'credit_mobility', level: '', host_country: '', host_institution: '', academic_year: '', start_date: '', end_date: '',
@@ -45,7 +65,27 @@ export default function AlumniFormPage() {
     setSubmitting(true);
     setSubmitError(false);
     try {
-      await backend.submitAlumniForm(form);
+      const submission: AlumniFormSubmission = {
+        ...form,
+        full_name_ar: form.full_name_ar.trim() || null,
+        full_name_en: form.full_name_en.trim() || null,
+        phone: form.phone.trim() || null,
+        gender: form.gender || null,
+        field_of_study: form.field_of_study.trim() || null,
+        current_job_title: form.current_job_title.trim() || null,
+        current_organization: form.current_organization.trim() || null,
+        current_country: form.current_country || null,
+        linkedin_url: form.linkedin_url.trim() || null,
+        story: form.story.trim() || null,
+        mobilities: form.mobilities.map((mobility): AlumniFormMobility => ({
+          ...mobility,
+          level: mobility.level || null,
+          academic_year: mobility.academic_year || null,
+          start_date: mobility.start_date || null,
+          end_date: mobility.end_date || null,
+        })),
+      };
+      await backend.submitAlumniForm(submission);
       setSubmitted(true);
     } catch {
       setSubmitError(true);

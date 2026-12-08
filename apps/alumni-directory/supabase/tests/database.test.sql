@@ -31,6 +31,13 @@ do $$ begin
 exception when sqlstate '22023' then null;
 end $$;
 
+do $$ begin
+  perform public.submit_alumni_form('{"full_name_en":"Blank Host","email":"c@x.test","consent":true,
+    "mobilities":[{"program":"credit_mobility","host_country":"RO","host_institution":"   "}]}');
+  raise exception 'FAIL: a mobility with a blank host institution was accepted';
+exception when check_violation then null;
+end $$;
+
 select public.submit_alumni_form(jsonb_build_object(
   'full_name_en', 'Sara Test', 'full_name_ar', 'سارة اختبار', 'email', 'Sara@Example.test', 'consent', true,
   'home_university_id', (select id from public.universities limit 1), 'visibility', 'alumni',

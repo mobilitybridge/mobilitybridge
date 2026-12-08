@@ -8,7 +8,8 @@
     "back": "Back",
     "comingSoon": "This page is being built.",
     "switchLanguage": "العربية",
-    "listSeparator": ", "
+    "listSeparator": ", ",
+    "retry": "Try again"
   },
   "nav": {
     "directory": "Directory",
@@ -44,12 +45,31 @@
     "consentHeading": "Your consent and privacy",
     "consentText": "I agree that the National Erasmus+ Office may store and use the information I provided for the alumni directory, according to my sharing choice below.",
     "visibility": {
-      "neo_only": { "label": "NEO only", "description": "Only authorised NEO staff can see your profile." },
-      "alumni": { "label": "Alumni community", "description": "Share your profile with other registered alumni." },
-      "public": { "label": "Public", "description": "Marks your profile for public sharing when a public directory is enabled." }
+      "neo_only": {
+        "label": "NEO only",
+        "description": "Only authorised NEO staff can see your profile."
+      },
+      "alumni": {
+        "label": "Alumni community",
+        "description": "Share your profile with other registered alumni."
+      },
+      "public": {
+        "label": "Public",
+        "description": "Marks your profile for public sharing when a public directory is enabled."
+      }
     },
-    "program": { "credit_mobility": "Credit mobility", "erasmus_mundus": "Erasmus Mundus", "staff_mobility": "Staff mobility", "other": "Other" },
-    "level": { "bachelor": "Bachelor’s", "master": "Master’s", "phd": "Doctorate", "staff": "Staff" },
+    "program": {
+      "credit_mobility": "Credit mobility",
+      "erasmus_mundus": "Erasmus Mundus",
+      "staff_mobility": "Staff mobility",
+      "other": "Other"
+    },
+    "level": {
+      "bachelor": "Bachelor’s",
+      "master": "Master’s",
+      "phd": "Doctorate",
+      "staff": "Staff"
+    },
     "choose": "Choose…",
     "female": "Female",
     "male": "Male",
@@ -62,37 +82,153 @@
     "successBody": "Your information has been sent securely to the National Erasmus+ Office. If your email is already in the directory, the team will review your new submission.",
     "submitAnother": "Submit another profile"
   },
-  "profile": {
-    "eyebrow": "Alumni profile",
-    "notFound": "This alumni profile could not be found.",
-    "unnamed": "Unnamed alumnus",
-    "photoPlaceholder": "Profile photo area",
-    "noAcademicDetails": "Erasmus+ alumnus",
-    "highlights": "Profile highlights",
-    "mobilityHeading": "Erasmus+ experiences",
-    "mobilityCount_one": "{{count}} mobility",
-    "mobilityCount_other": "{{count}} mobilities",
-    "yearNotProvided": "Year not provided",
-    "dates": "Dates",
-    "completedExperiences": "Recorded mobility experiences",
-    "destinations": "Destinations",
-    "destinationsNote": "Different host countries",
-    "mentoringMeetings": "Mentoring meetings",
-    "pendingMetric": "Count appears when meetings are recorded",
-    "averageRating": "Average rating",
-    "pendingRating": "Appears after ratings are collected",
-    "journeyEyebrow": "Alumni journey",
-    "noMobilities": "No mobility experiences have been recorded for this alumnus yet.",
-    "contactHeading": "Contact and current work",
-    "currentRole": "Current role",
-    "noContactDetails": "The alumnus has not added contact or work details yet.",
-    "storyEyebrow": "From the experience"
-  },
   "directory": {
-    "title": "Alumni directory"
+    "title": "Alumni directory",
+    "subtitle": "Search and manage Palestinian Erasmus+ alumni records",
+    "totalCount_one": "{{count}} alumnus",
+    "totalCount_other": "{{count}} alumni",
+    "matchingCount_one": "{{count}} matching alumnus",
+    "matchingCount_other": "{{count}} matching alumni",
+    "searchPlaceholder": "Search by name or email…",
+    "filters": {
+      "title": "Filters",
+      "allCountries": "All host countries",
+      "allHostUniversities": "All host universities",
+      "allHomeUniversities": "All home universities",
+      "allPrograms": "All programs",
+      "allLevels": "All levels",
+      "allYears": "All academic years",
+      "clear": "Clear filters",
+      "activeCount": "{{count}} active"
+    },
+    "export": {
+      "button": "Export to Excel",
+      "exporting": "Exporting…",
+      "title": "Download filtered results as an Excel (.xlsx) file",
+      "failed": "The export didn't work. Try again.",
+      "sheetName": "Alumni Directory",
+      "fileName": "erasmus-alumni-directory-{{date}}.xlsx",
+      "noMobility": "None",
+      "columns": {
+        "full_name_ar": "Name (Arabic)",
+        "full_name_en": "Name (English)",
+        "email": "Email",
+        "phone": "Phone",
+        "gender": "Gender",
+        "home_university": "Home University",
+        "field_of_study": "Field of Study",
+        "current_job_title": "Current Job",
+        "current_organization": "Current Organization",
+        "current_country": "Current Country",
+        "linkedin_url": "LinkedIn",
+        "visibility": "Visibility",
+        "verified": "Verified",
+        "mobility_index": "Mobility #",
+        "program": "Program",
+        "level": "Study Level",
+        "host_country_code": "Host Country Code",
+        "host_country_name": "Host Country",
+        "host_institution": "Host University",
+        "academic_year": "Academic Year",
+        "start_date": "Start Date",
+        "end_date": "End Date"
+      }
+    },
+    "programs": {
+      "credit_mobility": "International Credit Mobility (KA171)",
+      "erasmus_mundus": "Erasmus Mundus Joint Master",
+      "staff_mobility": "Staff Mobility",
+      "other": "Other"
+    },
+    "levels": {
+      "bachelor": "Bachelor's",
+      "master": "Master's",
+      "phd": "PhD",
+      "staff": "Staff",
+      "unspecified": "Not specified"
+    },
+    "genders": {
+      "female": "Female",
+      "male": "Male"
+    },
+    "visibility": {
+      "neo_only": "NEO office only",
+      "alumni": "Alumni network",
+      "public": "Public"
+    },
+    "table": {
+      "name": "Name",
+      "university": "Home University",
+      "field": "Field of Study",
+      "mobilities": "Mobilities",
+      "status": "Status",
+      "actions": "Actions",
+      "viewProfile": "View profile",
+      "trips_one": "{{count}} trip",
+      "trips_other": "{{count}} trips",
+      "noMobilities": "No mobility records",
+      "verified": "Verified",
+      "unverified": "Unverified",
+      "duplicate": "Possible duplicate",
+      "emptyTitle": "No alumni found",
+      "emptyDescription": "Try adjusting your search or clearing some filters.",
+      "pageOf": "Page {{page}} of {{total}}",
+      "showing": "Showing {{from}} to {{to}} of {{total}} alumni",
+      "prev": "Previous",
+      "next": "Next"
+    },
+    "profile": {
+      "title": "Alumni Profile",
+      "personalInfo": "Personal Information",
+      "contactInfo": "Contact Information",
+      "academicInfo": "Academic & Career Information",
+      "adminInfo": "Record Status & Consent",
+      "mobilityHistory": "Mobility History",
+      "noMobilities": "No mobilities recorded for this alumnus.",
+      "consentGiven": "Consent given on {{date}}",
+      "noConsent": "No consent given (NEO only)",
+      "visibilityLabel": "Directory visibility",
+      "sourceLabel": "Record source",
+      "close": "Close profile",
+      "sourceSelf": "Public registration",
+      "sourceImport": "Batch import",
+      "duplicateWarning": "Flagged as possible duplicate of another record",
+      "story": "Alumni Story",
+      "currentLocation": "Current Country",
+      "consentLabel": "Consent",
+      "createdAtLabel": "Added on"
+    },
+    "clearSearch": "Clear search"
   },
   "dashboard": {
-    "title": "Dashboard"
+    "title": "Dashboard",
+    "subtitle": "Overview of Erasmus+ Palestinian alumni and mobility records",
+    "metrics": {
+      "alumni": "Total Alumni",
+      "alumniHint": "Unique alumni records",
+      "mobilities": "Total Mobilities",
+      "mobilitiesHint": "Completed & ongoing trips",
+      "countries": "Host Countries",
+      "countriesHint": "Destination countries reached",
+      "universities": "Home Universities",
+      "universitiesHint": "Palestinian institutions"
+    },
+    "charts": {
+      "topCountries": "Top Host Countries",
+      "topCountriesHint": "Leading destination countries by unique alumni participants",
+      "homeUniversities": "Distribution by Home University",
+      "homeUniversitiesHint": "Unique alumni by sending Palestinian university",
+      "yearlyTrend": "Mobility Trends by Academic Year",
+      "yearlyTrendHint": "Total trips recorded across academic years",
+      "programs": "Distribution by Erasmus+ Program",
+      "programsHint": "Breakdown of mobility opportunities by program type",
+      "levels": "Distribution by Study Level",
+      "levelsHint": "Breakdown of mobilities by academic study level",
+      "uniqueAlumni": "{{count}} alumni",
+      "mobilitiesCount": "{{count}} mobilities",
+      "trips": "trips",
+      "share": "% of total"
+    }
   },
   "fields": {
     "full_name_ar": "Name (Arabic)",
@@ -215,5 +351,32 @@
   "demo": {
     "banner": "Demo mode: fake data, kept only in this browser tab. Nothing is saved, and reloading starts over.",
     "signInHint": "Demo mode: any email and password will sign you in."
+  },
+  "profile": {
+    "viewFullPage": "Open full profile",
+    "eyebrow": "Alumni profile",
+    "notFound": "This alumni profile could not be found.",
+    "unnamed": "Unnamed alumnus",
+    "photoPlaceholder": "Profile photo area",
+    "noAcademicDetails": "Erasmus+ alumnus",
+    "highlights": "Profile highlights",
+    "mobilityHeading": "Erasmus+ experiences",
+    "mobilityCount_one": "{{count}} mobility",
+    "mobilityCount_other": "{{count}} mobilities",
+    "yearNotProvided": "Year not provided",
+    "dates": "Dates",
+    "completedExperiences": "Recorded mobility experiences",
+    "destinations": "Destinations",
+    "destinationsNote": "Different host countries",
+    "mentoringMeetings": "Mentoring meetings",
+    "pendingMetric": "Count appears when meetings are recorded",
+    "averageRating": "Average rating",
+    "pendingRating": "Appears after ratings are collected",
+    "journeyEyebrow": "Alumni journey",
+    "noMobilities": "No mobility experiences have been recorded for this alumnus yet.",
+    "contactHeading": "Contact and current work",
+    "currentRole": "Current role",
+    "noContactDetails": "The alumnus has not added contact or work details yet.",
+    "storyEyebrow": "From the experience"
   }
 }

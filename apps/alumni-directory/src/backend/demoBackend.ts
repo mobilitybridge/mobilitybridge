@@ -3,10 +3,12 @@
 // from the same state, with or without Wi-Fi. importBatch follows the same rules as the SQL
 // function public.import_alumni_batch (see docs/data-contract.md): on the demo sheet both give
 // 15 inserted, 2 merged, 18 mobilities added (checked against PostgreSQL; pinned in demoBackend.test.ts).
+// submitAlumniForm follows public.submit_alumni_form through the rules in alumniForm.ts.
 
 import type { ImportRecord } from '../features/import/dedupe';
 import type { UniversityRef } from '../features/import/normalize';
-import type { AlumniFormInput, AlumniProfile, DataBackend, ImportResult, SessionUser } from './backend';
+import { applyFormSubmission, validateAlumniForm } from './alumniForm';
+import { FormSubmissionError, type AlumnusDirectoryRecord, type DataBackend, type ImportResult, type SessionUser } from './backend';
 
 export interface DemoAlumnus {
   id: string;
@@ -33,8 +35,8 @@ export interface DemoAlumnus {
 
 export interface DemoMobility {
   alumni_id: string;
-  program: 'credit_mobility' | 'erasmus_mundus' | 'staff_mobility' | 'other';
-  level: 'bachelor' | 'master' | 'phd' | 'staff' | null;
+  program: string;
+  level: string | null;
   host_country: string;
   host_institution: string;
   academic_year: string | null;
@@ -208,48 +210,27 @@ export const demoBackend: DataBackend = {
     return [...data.universities].sort((a, b) => a.name_en.localeCompare(b.name_en));
   },
 
-  async submitAlumniForm(input: AlumniFormInput) {
-    const data = await load();
-    const duplicate = data.alumni.find((alumnus) => alumnus.email?.toLowerCase() === input.email.trim().toLowerCase());
-    const id = crypto.randomUUID();
-    data.alumni.push({
-      id, full_name_ar: input.full_name_ar.trim() || null, full_name_en: input.full_name_en.trim() || null,
-      email: input.email.trim().toLowerCase(), phone: input.phone.trim() || null, gender: input.gender || null,
-      home_university_id: input.home_university_id, field_of_study: input.field_of_study.trim() || null,
-      current_job_title: input.current_job_title.trim() || null, current_organization: input.current_organization.trim() || null,
-      current_country: input.current_country || null, linkedin_url: input.linkedin_url.trim() || null,
-      story: input.story.trim() || null, consent_given_at: new Date().toISOString(), visibility: input.visibility,
-      source: 'self', import_batch_id: null, possible_duplicate_of: duplicate?.id ?? null, verified: false,
-      created_at: new Date().toISOString(),
-    });
-    for (const mobility of input.mobilities) {
-      data.mobilities.push({
-        alumni_id: id, program: mobility.program, level: mobility.level || null,
-        host_country: mobility.host_country.toUpperCase(), host_institution: mobility.host_institution.trim(),
-        academic_year: mobility.academic_year || null, start_date: mobility.start_date || null,
-        end_date: mobility.end_date || null,
-      });
-    }
-  },
-
-  async getAlumnus(id): Promise<AlumniProfile | null> {
-    const data = await load();
-    const alumnus = data.alumni.find((entry) => entry.id === id);
-    if (!alumnus) return null;
-    const university = data.universities.find((entry) => entry.id === alumnus.home_university_id);
-    return {
-      ...alumnus,
-      university_name_en: university?.name_en ?? null,
-      university_name_ar: university?.name_ar ?? null,
-      mobilities: data.mobilities.filter((mobility) => mobility.alumni_id === id).map(({ alumni_id: _id, ...mobility }) => mobility),
-    };
-  },
-
   async listAlumniForMatching() {
     const data = await load();
     return data.alumni.map(({ id, full_name_en, full_name_ar, email, home_university_id }) => ({
       id, full_name_en, full_name_ar, email, home_university_id,
     }));
+  },
+
+  async listAlumni(): Promise<AlumnusDirectoryRecord[]> {
+    if (!(await this.isAdmin())) return [];
+    const data = await load();
+    const uniMap = new Map(data.universities.map((u) => [u.id, u]));
+    return data.alumni.map((alumnus) => ({
+      ...alumnus,
+      mobilities: data.mobilities.filter((m) => m.alumni_id === alumnus.id),
+      home_university: alumnus.home_university_id ? uniMap.get(alumnus.home_university_id) ?? null : null,
+    }));
+  },
+
+  async getAlumnus(id: string): Promise<AlumnusDirectoryRecord | null> {
+    const alumni = await this.listAlumni();
+    return alumni.find((alumnus) => alumnus.id === id) ?? null;
   },
 
   async importBatch(_fileName, records) {
@@ -258,5 +239,12 @@ export const demoBackend: DataBackend = {
     const { data: next, result } = applyImport(data, batchCounter, records, new Date().toISOString(), () => crypto.randomUUID());
     store = next;
     return result;
+  },
+
+  async submitAlumniForm(form) {
+    const data = await load();
+    const rejection = validateAlumniForm(form, new Set(data.universities.map((u) => u.id)));
+    if (rejection) throw new FormSubmissionError(rejection);
+    store = applyFormSubmission(data, form, new Date().toISOString(), () => crypto.randomUUID());
   },
 };

@@ -4,8 +4,7 @@ A central directory of Palestinian Erasmus+ alumni for the National Erasmus+ Off
 
 | Route | Who | Status |
 | --- | --- | --- |
-| `/` | Alumni: register or update (public form) | **Ameer**, implemented |
-| `/admin/alumni/:id` | Alumni profile with all mobility history | **Ameer**, implemented |
+| `/` | Alumni: register or update (public form) | **Ameer**, placeholder |
 | `/admin/login` | NEO sign in | Done |
 | `/admin` | Directory: search, filters, profile, export | **Salem**, placeholder |
 | `/admin/dashboard` | Counts by country, university, year, program | **Salem**, placeholder |
@@ -16,14 +15,14 @@ A central directory of Palestinian Erasmus+ alumni for the National Erasmus+ Off
 ```bash
 cd apps/alumni-directory
 npm install
-npm run demo        # http://localhost:5173/, submit the public form or visit /admin/login
+npm run demo        # http://localhost:5173/#/admin/login, any email and password
 ```
 
 Demo mode keeps 203 fake alumni in the browser and resets on reload. A banner on every screen says so. Use it to build and test screens before the database is ready, and as the fallback at the NEO meeting, because it needs no internet. `npm run build:demo` makes a static copy in `dist/` that opens from any folder or file host.
 
 ## The database is swappable
 
-Screens and import logic never touch the database directly. They call [`src/backend/backend.ts`](src/backend/backend.ts). Supabase is one adapter and is ready to use. To use something else, write one more adapter following **[docs/data-contract.md](docs/data-contract.md)**, which lists the eight methods, the import rules, and how to check your adapter.
+Screens and import logic never touch the database directly. They call [`src/backend/backend.ts`](src/backend/backend.ts). Supabase is one adapter and is ready to use. To use something else, write one more adapter following **[docs/data-contract.md](docs/data-contract.md)**, which lists the methods, the import and form rules, and how to check your adapter.
 
 ## Setup with Supabase (about 10 minutes, once per person)
 
@@ -62,19 +61,28 @@ Get data only through `backend` from `src/backend`. Add the methods your screen 
 
 **Data model:** `alumni` 1 → many `mobilities`. Countries are ISO codes (`countryName()` in `src/features/import/countries.ts` gives the Arabic or English name). `possible_duplicate_of` marks records NEO should check. `visibility` stays `neo_only` unless the person consented. The demo data has the same shape: `src/backend/demo-seed.json`.
 
-**Public form on Supabase (Ameer):** logged-out visitors can't write to tables directly. The adapter calls the `submit_alumni_form` function, which validates the input, stores consent, and flags a repeated email instead of overwriting:
+**Public form (Ameer):** call `backend.submitAlumniForm(form)`. It works signed out, in both modes. It always saves a new record (never changes an existing one) and flags a repeated email for NEO. If the form breaks a rule it throws `FormSubmissionError` with a `reason` to show the right message. `validateAlumniForm(form)` gives the same reason before sending:
 
 ```ts
-await supabase.rpc('submit_alumni_form', {
-  p: {
+import { backend, FormSubmissionError } from '../../backend';
+
+try {
+  await backend.submitAlumniForm({
     full_name_ar: 'سارة عودة', full_name_en: 'Sara Odeh', email: 'sara@example.com', consent: true,
-    home_university_id: 3, visibility: 'alumni',         // 'neo_only' | 'alumni' | 'public'
+    home_university_id: 3, visibility: 'alumni',         // 'neo_only' (default) | 'alumni' | 'public'
     field_of_study: 'Computer Science', current_job_title: 'Software Engineer',
     current_organization: '...', current_country: 'PS', linkedin_url: '...', story: '...',
     mobilities: [{ program: 'credit_mobility', level: 'bachelor', host_country: 'RO',
                    host_institution: 'Dunărea de Jos University of Galați', academic_year: '2025/2026' }],
-  },
-});
+  });
+  // show the thank-you screen
+} catch (err) {
+  if (err instanceof FormSubmissionError) {
+    // err.reason: 'consent_required' | 'invalid_email' | 'name_required' | 'mobility_required' | 'invalid_value'
+  } else {
+    // network or server problem: ask them to try again
+  }
+}
 ```
 
 **Directory and dashboard on Supabase (Salem):** a signed-in admin can `select` from `alumni`, `mobilities` and `universities`, for example `select('*, mobilities(*), universities(name_en, name_ar)')`. Use `exceljs` (already installed) for the .xlsx export so Arabic stays readable.

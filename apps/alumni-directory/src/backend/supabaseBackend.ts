@@ -1,6 +1,34 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { ExistingAlumnus } from '../features/import/dedupe';
-import type { AlumniFormInput, AlumniProfile, DataBackend, ImportResult } from './backend';
+import type { UniversityRef } from '../features/import/normalize';
+import { rejectionFromDatabase, validateAlumniForm } from './alumniForm';
+import { FormSubmissionError, type AlumnusDirectoryRecord, type DataBackend, type ImportResult, type MobilityRecord } from './backend';
+
+interface SupabaseAlumnusRow {
+  id: string;
+  full_name_en: string | null;
+  full_name_ar: string | null;
+  email: string | null;
+  phone: string | null;
+  gender: string | null;
+  home_university_id: number | null;
+  field_of_study: string | null;
+  current_job_title: string | null;
+  current_organization: string | null;
+  current_country: string | null;
+  linkedin_url: string | null;
+  story: string | null;
+  consent_given_at: string | null;
+  visibility: 'neo_only' | 'alumni' | 'public';
+  source: 'self' | 'import';
+  import_batch_id: number | null;
+  possible_duplicate_of: string | null;
+  verified: boolean;
+  created_at: string;
+  updated_at: string;
+  mobilities: MobilityRecord[];
+  universities: UniversityRef | null;
+}
 
 let client: SupabaseClient | null = null;
 
@@ -51,24 +79,6 @@ export const supabaseBackend: DataBackend = {
     return data;
   },
 
-  async submitAlumniForm(input: AlumniFormInput) {
-    const { error } = await db().rpc('submit_alumni_form', { p: input });
-    if (error) throw error;
-  },
-
-  async getAlumnus(id): Promise<AlumniProfile | null> {
-    const { data, error } = await db().from('alumni').select('*, universities(name_en, name_ar), mobilities(*)').eq('id', id).maybeSingle();
-    if (error) throw error;
-    if (!data) return null;
-    const { universities, mobilities, ...alumnus } = data;
-    return {
-      ...alumnus,
-      university_name_en: universities?.name_en ?? null,
-      university_name_ar: universities?.name_ar ?? null,
-      mobilities: mobilities as AlumniProfile['mobilities'],
-    } as AlumniProfile;
-  },
-
   async listAlumniForMatching() {
     // Supabase returns at most 1000 rows per request, so read in pages.
     const pageSize = 1000;
@@ -77,7 +87,8 @@ export const supabaseBackend: DataBackend = {
       const { data, error } = await db()
         .from('alumni')
         .select('id, full_name_en, full_name_ar, email, home_university_id')
-        .order('created_at')
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
         .range(from, from + pageSize - 1);
       if (error) throw error;
       all.push(...data);
@@ -85,9 +96,52 @@ export const supabaseBackend: DataBackend = {
     }
   },
 
+  async listAlumni(): Promise<AlumnusDirectoryRecord[]> {
+    const admin = await this.isAdmin();
+    if (!admin) return [];
+
+    const pageSize = 1000;
+    const all: AlumnusDirectoryRecord[] = [];
+    for (let from = 0; ; from += pageSize) {
+      const { data, error } = await db()
+        .from('alumni')
+        .select('*, mobilities(*), universities(id, name_en, name_ar, aliases)')
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range(from, from + pageSize - 1);
+      if (error) throw error;
+      const rows = data as unknown as SupabaseAlumnusRow[];
+      for (const row of rows) {
+        const { universities, ...alumnus } = row;
+        all.push({
+          ...alumnus,
+          home_university: universities,
+        });
+      }
+      if (data.length < pageSize) return all;
+    }
+  },
+
+  async getAlumnus(id: string): Promise<AlumnusDirectoryRecord | null> {
+    const alumni = await this.listAlumni();
+    return alumni.find((alumnus) => alumnus.id === id) ?? null;
+  },
+
   async importBatch(fileName, records) {
     const { data, error } = await db().rpc('import_alumni_batch', { p_file_name: fileName, p_records: records });
     if (error) throw error;
     return data as ImportResult;
+  },
+
+  async submitAlumniForm(form) {
+    // Checked here first so the form gets a clear reason without a round trip; the database
+    // enforces the same rules again, and its refusals map to the same reasons.
+    const rejection = validateAlumniForm(form);
+    if (rejection) throw new FormSubmissionError(rejection);
+    const { error } = await db().rpc('submit_alumni_form', { p: form });
+    if (error) {
+      const reason = rejectionFromDatabase(error);
+      throw reason ? new FormSubmissionError(reason) : error;
+    }
   },
 };

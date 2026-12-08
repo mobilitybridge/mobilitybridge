@@ -1,4 +1,4 @@
-# Data contract: what the import and login need from the database
+# Data contract: what the app needs from the database
 
 For whoever owns the database. The app never talks to a database directly: it goes through one interface, [`src/backend/backend.ts`](../src/backend/backend.ts). Two adapters exist today:
 
@@ -9,7 +9,7 @@ For whoever owns the database. The app never talks to a database directly: it go
 
 **Using another database** (Firebase, Spring Boot, anything): write `src/backend/<name>Backend.ts` that implements `DataBackend`, and pick it in [`src/backend/index.ts`](../src/backend/index.ts). No screen or import code changes. Your adapter is correct when `npm test` passes with the demo sheet scenario pointed at it (see "Check your adapter" below).
 
-## Backend methods
+## The backend methods
 
 | Method | Who may call it | Must return |
 | --- | --- | --- |
@@ -19,12 +19,12 @@ For whoever owns the database. The app never talks to a database directly: it go
 | `signOut()` | anyone | nothing |
 | `isAdmin()` | signed in | `true` only for NEO admins |
 | `listUniversities()` | **anyone**, including logged-out visitors (the public form needs the list) | every university: `{ id, name_en, name_ar, aliases }` |
-| `submitAlumniForm(input)` | anyone | submits the form through `submit_alumni_form`; duplicates are flagged for admin review and never overwrite an existing profile |
-| `getAlumnus(id)` | **admins only** | one alumnus with home university and all mobility records, or `null` |
 | `listAlumniForMatching()` | **admins only** | every alumnus, only `{ id, full_name_en, full_name_ar, email, home_university_id }` |
+| `listAlumni()` | **admins only** | every alumnus with their full record, joined `mobilities` array, and `home_university` details |
 | `importBatch(fileName, records)` | **admins only** | `{ batch_id, inserted, merged, skipped, mobilities_added }` |
+| `submitAlumniForm(form)` | **anyone**, including logged-out visitors | nothing; throws `FormSubmissionError` with a `reason` when the form breaks a rule |
 
-"Admins only" has to be enforced by the database or server, not just the screen. A logged-out visitor or a signed-in non-admin must get nothing back from profile reads and matching methods. Public submissions must go through the database function; the browser must not write alumni tables directly.
+"Admins only" has to be enforced by the database or server, not just the screen. A logged-out visitor or a signed-in non-admin must get nothing back from those methods.
 
 ## Records sent to `importBatch`
 
@@ -49,6 +49,18 @@ The import has already mapped columns, cleaned values and resolved duplicates. E
 7. Count `inserted`, `merged`, `skipped` and `mobilities_added` (only the mobilities actually added).
 
 The two reference implementations follow these rules: SQL in `supabase/migrations/20261115000002_alumni_security_and_functions.sql` (`import_alumni_batch`) and TypeScript in `applyImport` in `src/backend/demoBackend.ts`.
+
+## The rules `submitAlumniForm` must follow
+
+The form sends an `AlumniFormSubmission` (`src/backend/backend.ts`): the alumnus fields listed above plus `current_country`, `story`, `visibility` (`neo_only`, `alumni` or `public`; default `neo_only`), `consent` and a `mobilities` list.
+
+1. Refuse, in this order, with these reasons: no consent → `consent_required`; an email that isn't `x@y.z` → `invalid_email`; no mobility → `mobility_required`; no name in either language → `name_required`; any other value the tables refuse (unknown program, level, gender or visibility, a country that isn't two letters, an unknown university, a blank host institution, an academic year that isn't `2024/2025`, a bad date, an end date before the start date) → `invalid_value`.
+2. **Always create a new alumnus. Never change an existing one**, so nobody can edit someone else's record through a public form.
+3. Store `source = self`, the consent time, the email in lower case and countries in upper case. Trim text and store empty text as `null`.
+4. **Repeated email:** still save, and set `possible_duplicate_of` to the oldest alumnus with that email, for NEO to review.
+5. Add every mobility as sent.
+
+The rules live in one place, `src/backend/alumniForm.ts`: `validateAlumniForm` (the form can also call it before sending) and `applyFormSubmission` (the demo version). The SQL version is `submit_alumni_form` plus the table constraints. Both were run on the same 22 good and bad forms against PostgreSQL and agree, with one deliberate difference: the database also reads the text `"yes"` as consent, while the TypeScript check takes only `true`.
 
 ## Check your adapter
 
