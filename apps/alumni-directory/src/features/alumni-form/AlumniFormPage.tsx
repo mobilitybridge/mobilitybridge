@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitch from '../../LanguageSwitch';
 import { backend } from '../../backend';
+import { universityOptions } from '../../lib/universityOptions';
 import { COUNTRIES } from '../import/countries';
 import { emptyForm, emptyMobility, submitErrorKey, toSubmission, type AlumniFormInput, type AlumniMobilityInput } from './formSubmission';
 
@@ -86,7 +87,7 @@ export default function AlumniFormPage() {
               <label className={labelClass}>{t('fields.email')}<input className={inputClass} type="email" dir="ltr" required autoComplete="email" value={form.email} onChange={(e) => setField('email', e.target.value)} /></label>
               <label className={labelClass}>{t('fields.phone')}<input className={inputClass} type="tel" dir="ltr" autoComplete="tel" value={form.phone} onChange={(e) => setField('phone', e.target.value)} /></label>
               <label className={labelClass}>{t('fields.gender')}<select className={inputClass} value={form.gender} onChange={(e) => setField('gender', e.target.value as AlumniFormInput['gender'])}><option value="">{t('alumniForm.choose')}</option><option value="female">{t('alumniForm.female')}</option><option value="male">{t('alumniForm.male')}</option></select></label>
-              <label className={labelClass}>{t('fields.home_university')}<select className={inputClass} value={form.home_university_id ?? ''} onChange={(e) => setField('home_university_id', e.target.value ? Number(e.target.value) : null)}><option value="">{t('alumniForm.choose')}</option>{universities.map((university) => <option key={university.id} value={university.id}>{rtl ? university.name_ar || university.name_en : university.name_en}</option>)}</select></label>
+              <label className={labelClass}>{t('fields.home_university')}<select className={inputClass} value={form.home_university_id ?? ''} onChange={(e) => setField('home_university_id', e.target.value ? Number(e.target.value) : null)}><option value="">{t('alumniForm.choose')}</option>{universityOptions(universities, rtl ? 'ar' : 'en').map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}</select></label>
               <label className={labelClass}>{t('fields.field_of_study')}<input className={inputClass} value={form.field_of_study} onChange={(e) => setField('field_of_study', e.target.value)} /></label>
             </div>
           </section>

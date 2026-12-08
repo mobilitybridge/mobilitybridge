@@ -31,7 +31,9 @@ Screens and import logic never touch the database directly. They call [`src/back
    1. `supabase/migrations/20261115000001_alumni_schema.sql`
    2. `supabase/migrations/20261115000002_alumni_security_and_functions.sql`
    3. `supabase/migrations/20261127000003_pin_touch_updated_at_search_path.sql`
-   4. `supabase/seed.sql` (203 fake alumni, 10 universities)
+   4. `supabase/migrations/20261208000004_require_host_institution.sql`
+   5. `supabase/migrations/20261208000005_add_all_institutions.sql` (all 56 accredited Palestinian universities and colleges)
+   6. `supabase/seed.sql` (203 fake alumni)
 3. **Admin login:** go to Authentication → Users → Add user (email + password, tick *Auto confirm*). Then run this in the SQL Editor:
    ```sql
    insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';

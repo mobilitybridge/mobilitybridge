@@ -112,19 +112,27 @@ describe('findMatches', () => {
 
 describe('the demo sheet against the demo seed', () => {
   // The exact scenario we show NEO: demo-data/neo_sample_messy.csv imported into a database
-  // loaded with supabase/seed.sql. Both come from scripts/generate_demo_data.py.
+  // loaded with the migrations (which add the institutions) and supabase/seed.sql. All three
+  // come from scripts/generate_demo_data.py.
   const csv = readFileSync(new URL('../../../demo-data/neo_sample_messy.csv', import.meta.url), 'utf-8');
   const seedSql = readFileSync(new URL('../../../supabase/seed.sql', import.meta.url), 'utf-8');
+  const institutionsSql = readFileSync(
+    new URL('../../../supabase/migrations/20261208000005_add_all_institutions.sql', import.meta.url), 'utf-8',
+  );
 
-  const seedUniversities = [...seedSql.matchAll(/universities \(name_en, name_ar, city, aliases\) values \('([^']+)', '([^']+)', '[^']+', array\[([^\]]*)\]/g)]
-    .map((m, i) => ({ id: i + 1, name_en: m[1], name_ar: m[2], aliases: [...m[3].matchAll(/'([^']+)'/g)].map((a) => a[1]) }));
+  const unquote = (s: string) => s.replaceAll("''", "'");
+  const seedUniversities = [...institutionsSql.matchAll(/^ {2}\((\d+), '((?:[^']|'')*)', '((?:[^']|'')*)', (?:'[^']*'|null), array\[([^\]]*)\]/gm)]
+    .map((m) => ({
+      id: Number(m[1]), name_en: unquote(m[2]), name_ar: unquote(m[3]),
+      aliases: [...m[4].matchAll(/'((?:[^']|'')*)'/g)].map((a) => unquote(a[1])),
+    }));
   const universityId = (name: string) => seedUniversities.find((u) => u.name_en === name)!.id;
   const seedAlumni: ExistingAlumnus[] = [...seedSql.matchAll(
     /values \('([0-9a-f-]{36})', '([^']+)', '([^']+)', '([^']+)', '[a-z]+', \(select id from public\.universities where name_en = '([^']+)'\)/g,
   )].map((m) => ({ id: m[1], full_name_en: m[2], full_name_ar: m[3], email: m[4], home_university_id: universityId(m[5]) }));
 
   it('finds every planted case', () => {
-    expect(seedUniversities).toHaveLength(10);
+    expect(seedUniversities).toHaveLength(56);
     expect(seedAlumni.length).toBeGreaterThanOrEqual(200);
 
     const parsed = parseCsvText(csv);
