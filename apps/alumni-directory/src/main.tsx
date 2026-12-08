@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, HashRouter } from 'react-router';
 import App from './App';
 import { isDemo } from './backend';
+import { routerBasename } from './lib/basePath';
 import './index.css';
 import './lib/i18n';
 
@@ -14,7 +15,8 @@ if (isDemo && !window.location.hash) window.location.hash = '#/admin/import';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Router>
+    {/* Builds served under a sub-path (GitHub Pages: /mobilitybridge/) route from that path. */}
+    <Router basename={isDemo ? undefined : routerBasename(import.meta.env.BASE_URL)}>
       <App />
     </Router>
   </StrictMode>,
